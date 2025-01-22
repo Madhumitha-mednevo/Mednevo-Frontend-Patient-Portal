@@ -10,6 +10,7 @@ export const AppRoutes = {
     forgotPassword:'/forgot-password',
     resetPassword: '/reset-password/:token',
     settings:'/settings',
+    support:'/settings/:support',
     appointments:'/appointments',
     familyMemeberSelector:'/familymemberselector',
     doctorsDetails:'/doctorDetails/:doctorId',
@@ -25,5 +26,8 @@ export const AppRoutes = {
     prescriptionOverView: '/prescriptionOverView',
     wellnessPrograme: '/wellnessPrograme',
     appointmentOverView: '/appointmentOverView/:appointment_id',
-    bookingOverview: '/bookingOverview'
+    bookingOverview: '/bookingOverview',
+    settingRouter: '/settingsRouter',
+    ticketOverView: '/ticketOverview/:ticketId',
+    messageOverview: '/messageOverview',
 };

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useSelector } from "react-redux";
 import { format, addDays } from "date-fns";
 import { IconButton, Typography } from "@mui/material";
 import { ChevronLeft, ChevronRight, CalendarToday } from "@mui/icons-material";
@@ -7,20 +8,29 @@ import { LocalizationProvider, StaticDatePicker } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import dayjs, { Dayjs } from "dayjs";
 import "./datePicker.scss";
+import useDetectMobileView from "../../utils/common/detectMobileView";
+import { RootState } from "../../redux";
 
 interface CalendarComponentProps {
   onDateSelect?: (selectedDate: Dayjs) => void; // New prop to handle selected date
+  shouldDisableDate?: (day: Dayjs) => boolean;
 }
 
 export const CalendarComponent: React.FC<CalendarComponentProps> = ({
   onDateSelect,
+  shouldDisableDate = () => false
 }) => {
   const [startDate, setStartDate] = useState<Date>(new Date());
   const [isOpenOverlay, setIsOpenOverlay] = useState(false);
   const [selectedDate, setSelectedDate] = useState<Dayjs>(dayjs());
 
+  useDetectMobileView();
+  const isMobileView = useSelector((state: RootState) => state.view.isMobileView);
+  console.log("tttttttttttt",isMobileView)
+  const daysToShow = isMobileView ? 6 : 7;
   const getDaysToDisplay = () => {
-    return Array.from({ length: 7 }, (_, i) => addDays(startDate, i));
+    
+    return Array.from({ length: daysToShow }, (_, i) => addDays(startDate, i));
   };
 
   const handleDateScroll = (direction: "prev" | "next") => {
@@ -65,6 +75,8 @@ export const CalendarComponent: React.FC<CalendarComponentProps> = ({
                     closeOverlay();
                   }
                 }}
+
+                shouldDisableDate={shouldDisableDate}
                 disablePast
               />
             </LocalizationProvider>
@@ -120,4 +132,6 @@ export const CalendarComponent: React.FC<CalendarComponentProps> = ({
       </div>
     </>
   );
-};
+
+}
+

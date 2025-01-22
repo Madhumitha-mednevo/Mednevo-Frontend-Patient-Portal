@@ -1,8 +1,14 @@
+@import "../../Style/mixins";
+
 .ai-doctor-container {
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 20px;
+
+  @include respond-to("mobile") {
+    padding: 80px 0 100px;
+  }
 }
 
 .ai-dotor-wrapper {
@@ -11,85 +17,150 @@
   background: linear-gradient(135deg, #2e2e82, #000 40%, #000 60%, #2e2e82);
   padding: 40px;
   text-align: center;
+
+  @include respond-to("mobile") {
+    padding: 40px 10px;
+  }
 }
 
 .title-bar {
   margin-bottom: 20px;
 
   .ai-doctor-title {
-    color: #FFF;
-        font-family: Manrope;
-        font-size: 36px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: normal;
-   
+    color: #fff;
+    font-family: Manrope;
+    font-size: 36px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+
+    @include respond-to("mobile") {
+      font-size: 20px;
+      // width: 50%;
+      text-align: center;
+    }
 
     span {
-        background: linear-gradient(90deg, #0DB1DB 41.62%, #0AA866 62.63%, #8C53C4 82.64%, #0DB1DB 103.91%);
-        background-clip: text;
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        font-family: Manrope;
-        font-size: 36px;
-        font-style: normal;
-        font-weight: 800;
-        line-height: normal;
+      background: linear-gradient(
+        90deg,
+        #0db1db 41.62%,
+        #0aa866 62.63%,
+        #8c53c4 82.64%,
+        #0db1db 103.91%
+      );
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-family: Manrope;
+      font-size: 36px;
+      font-style: normal;
+      font-weight: 800;
+      line-height: normal;
+
+      @include respond-to("mobile") {
+        display: block;
+      }
     }
   }
 }
 
 .specification-channels {
-  
-
-  .specification-channel-wrapper{
+  .specification-channel-wrapper {
     display: flex;
-  justify-content: center;
-  gap: 20px;
-  align-items: center;
-  margin: 20px 0;
-    .spec-list-left{
-        :nth-child(2){
-            margin-right: 35px;
+    justify-content: center;
+    gap: 20px;
+    align-items: center;
+    margin: 20px 0;
+    .spec-list-left {
+      :nth-child(2) {
+        margin-right: 35px;
+      }
+      // Styles for all child elements
+      @include respond-to("mobile") {
+        :nth-child(1), :nth-child(3),:nth-child(2) {
+          width: 70%;
+          margin: auto 0;
         }
+
+          // Zigzag effect for alternating children
+      :nth-child(odd) {
+        text-align: center; // Align odd elements to the left
+        margin-left: 0; // Adjust left margin
+        margin-right: auto; // Push to the right
       }
     
-      .spec-list-right{
-        :nth-child(2){
-            margin-left: 35px;
-        }
+      :nth-child(even) {
+        text-align: center; // Align even elements to the right
+        margin-right: 0; // Adjust right margin
+        margin-left: auto; // Push to the left
+      }
+      }
+    
+    
+    }
+    
+
+    .spec-list-right {
+      
+      :nth-child(2) {
+        margin-left: 35px;
+      }
+   
+        @media (max-width: 768px) { // Replace with your mobile breakpoint
+          :nth-child(1), :nth-child(3),:nth-child(2) {
+            width: 70%;
+            margin: auto 0;
+          }
+          
+          :nth-child(odd) {
+            margin-left: auto;
+            margin-right: 0;
+          }
+      
+          :nth-child(even) {
+            margin-left: 0;
+            margin-right: auto;
+          }
+      
+          &:not(:last-child) {
+            margin-bottom: 20px; // Optional spacing
+          }
+        
       }
       
-      .spec-list-left,
-      .spec-list-right {
-        width: auto;
-        display: flex;
-        flex-direction: column;
-        gap: 40px;
-    
-        
-    
-        .list {
-          border-radius: 48px;
-          border: 1px solid rgba(255, 255, 255, 0.75);
-          background: linear-gradient(
-            93deg,
-            rgba(255, 255, 255, 0.25) -22.81%,
-            rgba(255, 255, 255, 0) 110.16%
-          );
-          font-size: 16px;
-          color: #fff;
-          padding: 10px;
-        }
+    }
+
+    .spec-list-left,
+    .spec-list-right {
+      width: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+
+      .list {
+        border-radius: 48px;
+        border: 1px solid rgba(255, 255, 255, 0.75);
+        background: linear-gradient(
+          93deg,
+          rgba(255, 255, 255, 0.25) -22.81%,
+          rgba(255, 255, 255, 0) 110.16%
+        );
+        font-size: 16px;
+        color: #fff;
+        padding: 10px;
+
+        // @include respond-to("mobile") {
+        //   width: 60%;
+        // }
       }
-    
-      .ai-center-img {
-    
-        img {
-          max-width: 100%;
-          height: auto;
-        }
+    }
+
+    .ai-center-img {
+      img {
+        max-width: 100%;
+        height: auto;
       }
+    }
   }
 }
 

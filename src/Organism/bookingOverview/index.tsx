@@ -17,7 +17,7 @@ export const BookingOverView = () => {
       const doctorDetailss = useSelector((state: RootState) => state.booking.doctorDetails);
       const selectedDatee = useSelector((state: RootState) => state.booking.selectedDate);
       const slotTimingg = useSelector((state: RootState) => state.booking.slotTiming);
-      console.log("ppppppppppp",doctorDetailss,selectedDatee,slotTimingg);
+      console.log("ppppppppppp",doctorDetailss.doctor_id );
     const [bookAppointment] = useBookSlotMutation();
 
     const [formData, setFormData] = useState({
@@ -43,9 +43,9 @@ export const BookingOverView = () => {
     
         try {
           const payload = {
-            // doctorId,
+            doctorId:doctorDetailss.doctor_id,
             bookingData: {
-            //   doctor_id: doctorId,
+              doctor_id: doctorDetailss.doctor_id,
               date: selectedDatee,
               time_slot_id:slotTimingg.slotId,
               symptoms: formData.symptoms,
@@ -86,7 +86,7 @@ export const BookingOverView = () => {
             <p className="title-section">Booking Details</p>
             <div className="doctor-info-wrapper">
               <div className="image-wrapper">
-                <img src={`https://truvitacare.com${doctorDetailss?.profile_picture_url}`} alt="" />
+                <img src={`https://api.truvitacare.com${doctorDetailss?.profile_picture_url}`} alt="" />
               </div>
               <div className="content-wrapper">
                 <p>{doctorDetailss?.doctor_name}</p>
@@ -189,7 +189,7 @@ export const BookingOverView = () => {
               <Button
                 buttonText="Book Slot"
                 externalClassName="book-appointment"
-                //   onClick={bookAppointmentWithSymptoms}
+                  onClick={bookAppointmentWithSymptoms}
               />
             </div>
           </div>

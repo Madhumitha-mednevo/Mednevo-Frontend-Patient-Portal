@@ -1,97 +1,211 @@
+@import "../../Style/mixins";
+
 .prescription-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin: 20px;
+
+  .prescription-title {
+    color: rgba(35, 44, 43, 0.97);
+    font-family: Manrope;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+  }
+
+  .prescription-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border-radius: 25px;
+    padding: 20px;
+    gap: 15px;
+
+    .doctor-image {
+      img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+    }
+
+    .doctor-name {
+      flex: 1;
+      p {
+        color: #232c2b;
+        font-family: Manrope;
+        font-size: 20px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+      }
+    }
+    .medication-type {
+      flex: 1;
+      p {
+        color: #0fc0ed;
+        font-family: Manrope;
+        font-size: 20px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+      }
+    }
+    .medication-date {
+      flex: 1;
+      p {
+        color: #232c2b;
+        font-family: Manrope;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+      }
+    }
+
+    .download-icon {
+      border: 1px solid rgb(187, 187, 187);
+      padding: 12px;
+      border-radius: 50%;
+      svg {
+        width: 30px;
+        height: 30px;
+        fill: #007bff;
+      }
+    }
+  }
+
+  .right-arrow {
+    border: 1px solid rgb(187, 187, 187);
+    padding: 12px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+
+    svg {
+      width: 20px;
+      height: 20px;
+      fill: #007bff;
+
+      &:hover {
+        fill: #0056b3;
+      }
+    }
+  }
+}
+
+@include respond-to("mobile") {
+  .mbk-prescription-container {
     display: flex;
     flex-direction: column;
     gap: 15px;
-    margin: 20px;
-  
-    .prescription-wrapper {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    margin: 100px 20px;
+
+    .prescription-title {
+      color: rgba(35, 44, 43, 0.97);
+      font-family: Manrope;
+      font-size: 20px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: normal;
+    }
+
+    .mbk-prescription-wrapper {
+      // display: ;
+      // align-items: center;
+      // justify-content: space-between;
       background: #fff;
       border-radius: 25px;
       padding: 20px;
       gap: 15px;
-  
-      .doctor-image {
+
+      .doctor-content-wrapper {
+        display: flex;
+        margin-bottom: 24px;
         img {
           width: 50px;
           height: 50px;
           border-radius: 50%;
           object-fit: cover;
         }
-      }
-  
-      .doctor-name
-      {
-        flex: 1;
-        p {
-          color: #232C2B;
-          font-family: Manrope;
-          font-size: 20px;
-          font-style: normal;
-          font-weight: 500;
-          line-height: normal;
-        }
-      }
-      .medication-type{
-        flex: 1;
-        p {
-          color: #0FC0ED;
-          font-family: Manrope;
-          font-size: 20px;
-          font-style: normal;
-          font-weight: 500;
-          line-height: normal;
-        }
-      }
-      .medication-date {
-        flex: 1;
-        p {
+        .doctor-name {
+          flex: 1;
+          margin-left: 12px;
+          p {
             color: #232C2B;
             font-family: Manrope;
             font-size: 16px;
             font-style: normal;
             font-weight: 500;
             line-height: normal;
-        }
-  
-        
-      }
-  
-
-      .download-icon{
-        border: 1px solid rgb(187, 187, 187);
-        padding: 12px;
-        border-radius: 50%;
-        svg {
-            width: 30px;
-            height: 30px;
-            fill: #007bff;
           }
+          p:nth-child(2){
+            color: #017a99;
+            font-family: Manrope;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+          }
+        }
+        .medication-type {
+          flex: 1;
+          p {
+            color: #0fc0ed;
+            font-family: Manrope;
+            font-size: 20px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: normal;
+          }
+        }
       }
-    
 
+      .medication-date {
+        flex: 1;
+        p {
+          color: #232c2b;
+          font-family: Manrope;
+          font-size: 16px;
+          font-style: normal;
+          font-weight: 500;
+          line-height: normal;
+        }
+      }
     }
 
-    .right-arrow {
-        border: 1px solid rgb(187, 187, 187);
+    .btn-wrapper {
+      width: 100%;
+      display: flex;
+      gap: 20px;
+      color: #017a99;
+      text-align: right;
+      font-family: Manrope;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+      a {
+        flex: 1;
+        border-radius: 40px;
+        background: rgba(15, 192, 237, 0.12);
         padding: 12px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-  
-        svg {
-          width: 20px;
-          height: 20px;
-          fill: #007bff;
-  
-          &:hover {
-            fill: #0056b3;
-          }
-        }
+        margin-top: 20px;
+        text-align: center;
       }
+      button {
+        flex: 1;
+        border-radius: 40px;
+        background: rgba(15, 192, 237, 0.12);
+        padding: 12px;
+        margin-top: 20px;
+      }
+    }
   }
-  
+}

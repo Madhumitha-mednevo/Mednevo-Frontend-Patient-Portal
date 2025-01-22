@@ -18,7 +18,10 @@ import {
   PreacriptionOverView,
   WellnessProgram,
   AppointmentOverview,
-  BookingOverView
+  BookingOverView,
+  SettingRouters,
+  TicketOverview,
+  MessageOverview,
 } from "../Organism";
 import { Inbox } from "../Organism/inbox";
 
@@ -30,6 +33,14 @@ export const PrivatePages = [
   {
     path: AppRoutes.settings,
     element: <Settings />,
+  },
+  {
+    path: AppRoutes.support,
+    element: <Settings isSupport={true} />,
+  },
+  {
+    path: AppRoutes.settingRouter,
+    element: <SettingRouters/>
   },
   {
     path: AppRoutes.appointments,
@@ -64,39 +75,47 @@ export const PrivatePages = [
     element: <TicketChat />,
   },
   {
+    path:AppRoutes.ticketOverView,
+    element: <TicketOverview/>
+  },
+  {
     path: AppRoutes.inbox,
-    element: <Inbox/>
+    element: <Inbox />,
   },
   {
-    path:AppRoutes.prescription,
-    element:<Prescription/>
+    path: AppRoutes.prescription,
+    element: <Prescription />,
   },
   {
-    path:AppRoutes.pillRemainder,
-    element:<PillRemainder/>
+    path: AppRoutes.pillRemainder,
+    element: <PillRemainder />,
   },
   {
-    path:AppRoutes.aiDocotor,
-    element:<AiDoctor/>
+    path: AppRoutes.aiDocotor,
+    element: <AiDoctor />,
   },
   {
-    path:AppRoutes.aiBooth,
-    element:<AiBooth/>
+    path: AppRoutes.aiBooth,
+    element: <AiBooth />,
   },
   {
-    path:AppRoutes.prescriptionOverView,
-    element: <PreacriptionOverView/>
+    path: AppRoutes.prescriptionOverView,
+    element: <PreacriptionOverView />,
   },
   {
     path: AppRoutes.wellnessPrograme,
-    element: <WellnessProgram/> 
+    element: <WellnessProgram />,
   },
   {
     path: AppRoutes.appointmentOverView,
-    element: <AppointmentOverview/>
+    element: <AppointmentOverview />,
   },
   {
     path: AppRoutes.bookingOverview,
-    element: <BookingOverView/>
-  }
+    element: <BookingOverView />,
+  },
+  {
+    path: AppRoutes.messageOverview,
+    element: <MessageOverview/>
+  },
 ];

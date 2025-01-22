@@ -21,3 +21,6 @@
     export * from './wellnessPrograme';
     export * from './appointmentOverview';
     export * from './bookingOverview';
+    export * from './settingRouters';
+    export * from  './ticketOverView';
+    export * from './messageOverview'

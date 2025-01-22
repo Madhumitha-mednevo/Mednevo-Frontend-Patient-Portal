@@ -1,7 +1,14 @@
-.services-container {
+@import '../../Style/mixins';
+
+.dash-services-container {
    display: grid;
    grid-template-columns: repeat(4, 1fr);
    gap: 20px;
-   // padding: 0 20px; // Uncomment if padding is needed
+  //  padding: 0 20px; 
+
+  @include respond-to('mobile'){
+   grid-template-columns: repeat(2, 1fr);
+   gap: 12px;
+}
  }
  

@@ -1,3 +1,5 @@
+@import '../../Style/mixins';
+
 .health-matrix-container {
   display: flex;
   justify-content: center;
@@ -10,28 +12,53 @@
     justify-content: space-between;
     gap: 20px;
 
+    @include respond-to("mobile"){
+      flex-direction: column-reverse;
+    }
+
     .hm-col-1 {
       .card-list-container {
         .hm-card-container {
+          @include respond-to("mobile"){
+            // flex-direction: row;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap:13px;
+          }
           .hm-card-wrapper {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
             border-radius: 24px;
             background: rgba(15, 192, 237, 0.04);
             padding: 15px;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            margin-bottom: 20px;
+            margin-bottom: 12px;
+            min-height: 150px;
+            @include respond-to("mobile"){
+              margin-bottom: 0;
+            }
+
+           
 
             .card-row-1 {
               display: flex;
               justify-content: space-between;
               align-items: center;
-              gap: 30px;
+              gap: 10px;
 
               .row-1 {
                 display: flex;
                 justify-content: space-between;
-                gap: 10px;
+                align-items: center;
+                gap: 5px;
                 span {
                   color: #0fc0ed;
+                  font-family: Manrope;
+                  font-size: 14px;
+                  font-style: normal;
+                  font-weight: 500;
+                  line-height: normal;
                 }
               }
 
@@ -72,20 +99,24 @@
             background: rgba(15, 192, 237, 0.16);
             padding: 15px;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            // display: flex;
+            display: flex;
+            flex-direction: column;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            // margin-bottom: 20px;
+            min-height: 150px;
 
             .spl-card-row-1 {
               display: flex;
               justify-content: space-between;
               align-items: center;
+              width: 100%;
             }
 
             .spl-card-row-2 {
-              margin-top: 20px;
-              // text-align: center;
+              // margin-top: 20px;
+              text-align: start;
+              width: 100%;
 
               a {
                 color: #017a99;

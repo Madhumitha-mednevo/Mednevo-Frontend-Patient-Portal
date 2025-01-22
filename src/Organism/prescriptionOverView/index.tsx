@@ -20,8 +20,8 @@ export const PreacriptionOverView = () => {
   ];
 
   return (
-    <div className="view-prescription-container">
-      <div className="view-prescription-wrapper">
+    <div className="view-prescription-container-overview">
+      <div className="view-prescription-wrapper-overview">
         <div className="download-btn-wrapper">
           <Button
             buttonText="Download Prescription"

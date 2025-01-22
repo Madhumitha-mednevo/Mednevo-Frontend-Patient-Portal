@@ -46,6 +46,7 @@ export const Appointments: React.FC = () => {
   const handleStatusChange = (status: string) => {
     setStatusFilter(status);
   };
+  console.log("ttttttt",getAppointmentList)
 
   return (
     <div className="appointment-page-container">
@@ -90,9 +91,10 @@ export const Appointments: React.FC = () => {
                 location={
                   appointment.time_slot_details.from_date || "Location not specified"
                 }
+                appointmentDate={appointment.time_slot_details.from_date}
                 doctorName={`${appointment.doctor.first_name} ${appointment.doctor.last_name}`}
                 specialization="Cardiology" // Replace with actual specialization if available.
-                startTime={"3"}
+                startTime={"3"} 
                 fromTime={new Date(
                   `${appointment.time_slot_details.from_date}T${appointment.time_slot_details.start_time}`
                 ).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}

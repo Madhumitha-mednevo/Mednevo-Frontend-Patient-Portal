@@ -20,19 +20,16 @@ import brandLogo from "../../Assets/images/home/truvita-logo.png";
 
 interface SignUpError {
   data?: {
-    error?: string;  // Generic error message, like "This phone number is already used"
+    error?: string; // Generic error message, like "This phone number is already used"
     user?: {
-      [key: string]: string[];  // Field-based validation errors for the user (e.g., { "email": ["Invalid email format"] })
+      [key: string]: string[]; // Field-based validation errors for the user (e.g., { "email": ["Invalid email format"] })
     };
   };
 }
 
-
-
 // Define your Signup component
 export const Signup = () => {
-
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
   // Destructure signUp mutation and status from RTK query
   const [signUp, { isLoading, isError }] = useSignUpMutation();
 
@@ -54,7 +51,7 @@ export const Signup = () => {
     password: "",
     confirmPassword: "",
     tandc: false,
-    privacy_policy: false,
+    privacy_policy: true,
     userName: "",
     roles: [1],
     gender: "",
@@ -87,11 +84,11 @@ export const Signup = () => {
   // const [isFormValid, setIsFormValid] = useState(false);
 
   const handlePhoneValidation = (isValid: boolean, errorText: string) => {
-    setError(prev => ({
-        ...prev,
-        phoneNumber: isValid ? "" : errorText,
+    setError((prev) => ({
+      ...prev,
+      phoneNumber: isValid ? "" : errorText,
     }));
-};
+  };
 
   // Function to format data for API
   const formatDataForAPI = () => ({
@@ -296,11 +293,11 @@ export const Signup = () => {
     };
   };
 
-  const validatePricacyPolicy = (value: boolean) => {
-    return {
-      privacy_policy: value === false ? "Please Accept the Privacy Policy" : "",
-    };
-  };
+  // const validatePricacyPolicy = (value: boolean) => {
+  //   return {
+  //     privacy_policy: value === false ? "Please Accept the Privacy Policy" : "",
+  //   };
+  // };
 
   // Event handler for changing form fields
   const changeHandler = (value: string | boolean, name: string): void => {
@@ -324,9 +321,11 @@ export const Signup = () => {
       _error = validateZipCode(value as string);
     } else if (name == "tandc") {
       _error = validateTandC(value as boolean);
-    } else if (name === "privacy_policy") {
-      _error = validatePricacyPolicy(value as boolean);
-    } else if (name === "password") {
+    }
+    // else if (name === "privacy_policy") {
+    //   _error = validatePricacyPolicy(value as boolean);
+    // }
+    else if (name === "password") {
       _error = validatePassword(value as string);
     } else if (name === "confirmPassword") {
       _error = validateConfirmPassword(value as string);
@@ -355,7 +354,7 @@ export const Signup = () => {
       ...validateConfirmPassword(formData.confirmPassword),
       ...validateGender(formData.gender),
       ...validateZipCode(formData.zipCode),
-      ...validatePricacyPolicy(formData.privacy_policy),
+      // ...validatePricacyPolicy(formData.privacy_policy),
       ...validateTandC(formData.tandc),
     };
 
@@ -384,33 +383,35 @@ export const Signup = () => {
       });
       return;
     }
-  
+
     const formattedData = formatDataForAPI();
     try {
       const responseData = await signUp(formattedData).unwrap();
       console.log("response data", responseData);
-  
+
       // Show success notification
       notification.success({
         message: "Signup Successful",
         description: "You have successfully signed up!",
         placement: "topRight",
       });
-      navigate('/verify-otp');
+      navigate("/verify-otp");
       dispatch(otpSentSuccess());
     } catch (error) {
       // Check if the error matches the expected type
       if (isSignUpError(error)) {
         const signUpError: SignUpError = error;
         console.error("Signup error", signUpError);
-  
+
         // Check if the error contains specific details in the response
         if (signUpError.data) {
           let errorMessage = "";
-  
+
           // Safely access and iterate over user errors
           if (signUpError.data.user) {
-            for (const [key, messages] of Object.entries(signUpError.data.user)) {
+            for (const [key, messages] of Object.entries(
+              signUpError.data.user
+            )) {
               if (Array.isArray(messages)) {
                 messages.forEach((message: string) => {
                   console.log(`${key}: ${message}`);
@@ -419,10 +420,13 @@ export const Signup = () => {
               }
             }
           }
-  
+
           // Fallback to a more general error message if user errors are not present
-          const finalErrorMessage = errorMessage || signUpError.data.error || "An unexpected error occurred.";
-  
+          const finalErrorMessage =
+            errorMessage ||
+            signUpError.data.error ||
+            "An unexpected error occurred.";
+
           // Display error notification
           notification.error({
             message: "Sign Up Error",
@@ -448,7 +452,6 @@ export const Signup = () => {
       }
     }
   };
-  
 
   // Type guard to check if the error is a SignUpError
   function isSignUpError(error: any): error is SignUpError {
@@ -456,231 +459,237 @@ export const Signup = () => {
   }
 
   return (
-    <>
-    
-    <div className="login-Header-container">
+    <Spin spinning={isLoading}>
+      <div className="login-Header-container">
         <div className="login-header-container-wrapper">
           <div className="brand-logo-img">
             <img src={brandLogo} />
           </div>
         </div>
       </div>
-      
-      
-      <div className="container">
-      {isLoading && (
-        <div className="full-page-spinner">
-          <Spin size="large" />
-        </div>
-      )}
-      <div className="container-wrapper max-w-[700px] m-auto">
-        <div className="title-wrapper text-center">
-          <h1 className="mb-[40px] text-xl font-bold">Create your Account</h1>
-        </div>
-        <div className="form-wrapper">
-          <form>
-            <div className="internal-register-form-row-1">
-              <div className="global-input-wrapper">
-                <Input
-                  type="text"
-                  placeholder="First Name"
-                  onChange={changeHandler}
-                  name="firstName"
-                  label="First Name"
-                  externalClassName="internal-input-firstname"
-                  helperText={error["firstName"] || ""}
-                  required={true}
-                  variant="outlined"
-                  error={error.firstName === "" ? false : !!error.firstName}
-                  value={formData["firstName"] || ""}
-                />
-              </div>
 
-              <div className="global-input-wrapper">
-                <Input
-                  type="text"
-                  placeholder="Middle Name"
-                  onChange={changeHandler}
-                  name="middleName"
-                  label="Middle Name"
-                  externalClassName="internal-input-middlename"
-                  helperText={error["middleName"] || ""}
-                  required={false}
-                  variant="outlined"
-                  error={error["middleName"] ? true : false}
-                  value={formData["middleName"] || ""}
-                />
-              </div>
-
-              <div className="global-input-wrapper">
-                <Input
-                  type="text"
-                  placeholder="Last Name"
-                  onChange={changeHandler}
-                  name="lastName"
-                  label="Last Name"
-                  externalClassName="internal-input-lastname"
-                  helperText={error["lastName"] || ""}
-                  required={true}
-                  variant="outlined"
-                  error={error.lastName === "" ? false : !!error.lastName}
-                  value={formData["lastName"] || ""}
-                />
-              </div>
-            </div>
-            <div className="internal-register-form-row-2">
-              <div className="global-input-wrapper">
-                <Input
-                  type="text"
-                  placeholder="User Name"
-                  onChange={changeHandler}
-                  name="userName"
-                  label="User Name"
-                  externalClassName="internal-input-username"
-                  helperText={error["userName"] || ""}
-                  required={true}
-                  variant="outlined"
-                  error={error.userName === "" ? false : !!error.userName}
-                  value={formData["userName"] || ""}
-                />
-              </div>
-            </div>
-
-            <div className="internal-register-form-row-2">
-              <div className="global-input-wrapper">
-                <Input
-                  type="email"
-                  placeholder="Email"
-                  onChange={changeHandler}
-                  name="email"
-                  label="Email"
-                  externalClassName="internal-input-email"
-                  helperText={error["email"] || ""}
-                  required={true}
-                  variant="outlined"
-                  error={error.email === "" ? false : !!error.email}
-                  value={formData["email"] || ""}
-                />
-              </div>
-            </div>
-
-            <div className="internal-register-form-row-2">
-              <div className="global-input-wrapper">
-                <Input
-                  type="text"
-                  placeholder="Zip Code"
-                  onChange={changeHandler}
-                  name="zipCode"
-                  label="Zip Code"
-                  externalClassName="internal-input-zip-code"
-                  helperText={error["zipCode"] || ""}
-                  required={true}
-                  variant="outlined"
-                  error={error.zipCode === "" ? false : !!error.zipCode}
-                  value={formData["zipCode"] || ""}
-                />
-              </div>
-            </div>
-
-            <div className="internal-register-form-row-2">
-              <div className="global-input-wrapper">
-                <Select
-                  label={"Gender"}
-                  value={formData["gender"] || ""}
-                  options={Gender_Data}
-                  onChange={changeHandler}
-                  name={"gender"}
-                  helperText={error.gender || ""}
-                  error={error.gender === "" ? false : !!error.gender}
-                />
-              </div>
-            </div>
-
-            <div className="internal-register-form-row-3">
-              <div className="global-input-wrapper">
-                <DynamicDateField
-                  type="date"
-                  onChange={changeHandler}
-                  name="dob"
-                  label="Date of Birth"
-                  externalClassName="internal-input-dob"
-                  required={true}
-                  variant="outlined"
-                  error={error.dob === "" ? false : !!error.dob}
-                  value={formData["dob"]}
-                  isShrunk={true}
-                  helperText={error["dob"] || ""}
-                />
-              </div>
-              <div className="global-input-wrapper">
-                <DynamicPhoneNumber
-                  value={formData["phoneNumber"] || ""}
-                  required={true}
-                  disabled={false}
-                  error={error.phoneNumber === "" ? false : !!error.phoneNumber}
-                  helperText={error["phoneNumber"] || ""}
-                  onChange={changeHandler}
-                  externalClassName="custom-phone-input"
-                  variant="outlined"
-                  label="Phone Number"
-                  name="phoneNumber"
-                  validatePhone={handlePhoneValidation} // Pass the validation handler
-                />
-              </div>
-            </div>
-
-            <div className="internal-register-form-row-4 mb-[40px]">
-              <div className="global-input-wrapper">
-                <Input
-                  type="password"
-                  placeholder="Password"
-                  onChange={changeHandler}
-                  name="password"
-                  label="Password"
-                  externalClassName="internal-input-password"
-                  helperText={getPasswordValidationTexts()}
-                  required={true}
-                  error={Object.values(error["password"]).some(Boolean)}
-                  value={formData["password"] || ""}
-                />
-              </div>
-
-              <div className="global-input-wrapper">
-                <Input
-                  type="password"
-                  placeholder="Re-enter Password"
-                  onChange={changeHandler}
-                  name="confirmPassword"
-                  label="Re-enter Password"
-                  externalClassName="internal-input-confirmpassword"
-                  helperText={error["confirmPassword"] || ""}
-                  required={true}
-                  error={
-                    error.confirmPassword === ""
-                      ? false
-                      : !!error.confirmPassword
-                  }
-                  value={formData["confirmPassword"] || ""}
-                />
-              </div>
-            </div>
-
-            <div className="global-input-wrapper">
-              <div className="checkbox-wrapper flex top-0">
-                <div className="check-box ">
-                  <CheckBox
-                    error={error.tandc === "" ? false : !!error.tandc}
-                    helperText="You must agree Terms and conditions"
-                    checked={formData.tandc}
-                    name="tandc"
+      <div className="signup-container mb-20">
+        {isLoading && (
+          <div className="full-page-spinner">
+            <Spin size="large" />
+          </div>
+        )}
+        <div className="container-wrapper max-w-[700px] m-auto">
+          <div className="title-wrapper">
+            <h1 className="signup-title">Create your Account</h1>
+          </div>
+          <div className="form-wrapper">
+            <form>
+              <div className="internal-register-form-row-1">
+                <div className="global-input-wrapper">
+                  <Input
+                    type="text"
+                    placeholder="First Name"
                     onChange={changeHandler}
-                    label={"Terms and Conditions"}
+                    name="firstName"
+                    label="First Name"
+                    externalClassName="internal-input-firstname"
+                    helperText={error["firstName"] || ""}
+                    required={true}
+                    variant="outlined"
+                    error={error.firstName === "" ? false : !!error.firstName}
+                    value={formData["firstName"] || ""}
+                  />
+                </div>
+
+                <div className="global-input-wrapper">
+                  <Input
+                    type="text"
+                    placeholder="Middle Name"
+                    onChange={changeHandler}
+                    name="middleName"
+                    label="Middle Name"
+                    externalClassName="internal-input-middlename"
+                    helperText={error["middleName"] || ""}
+                    required={false}
+                    variant="outlined"
+                    error={error["middleName"] ? true : false}
+                    value={formData["middleName"] || ""}
+                  />
+                </div>
+
+                <div className="global-input-wrapper">
+                  <Input
+                    type="text"
+                    placeholder="Last Name"
+                    onChange={changeHandler}
+                    name="lastName"
+                    label="Last Name"
+                    externalClassName="internal-input-lastname"
+                    helperText={error["lastName"] || ""}
+                    required={true}
+                    variant="outlined"
+                    error={error.lastName === "" ? false : !!error.lastName}
+                    value={formData["lastName"] || ""}
                   />
                 </div>
               </div>
-            </div>
+              <div className="internal-register-form-row-2">
+                <div className="global-input-wrapper">
+                  <Input
+                    type="text"
+                    placeholder="User Name"
+                    onChange={changeHandler}
+                    name="userName"
+                    label="User Name"
+                    externalClassName="internal-input-username"
+                    helperText={error["userName"] || ""}
+                    required={true}
+                    variant="outlined"
+                    error={error.userName === "" ? false : !!error.userName}
+                    value={formData["userName"] || ""}
+                  />
+                </div>
+              </div>
 
-            <div className="global-input-wrapper">
+              <div className="internal-register-form-row-2">
+                <div className="global-input-wrapper">
+                  <Input
+                    type="email"
+                    placeholder="Email"
+                    onChange={changeHandler}
+                    name="email"
+                    label="Email"
+                    externalClassName="internal-input-email"
+                    helperText={error["email"] || ""}
+                    required={true}
+                    variant="outlined"
+                    error={error.email === "" ? false : !!error.email}
+                    value={formData["email"] || ""}
+                  />
+                </div>
+              </div>
+
+              <div className="internal-register-form-row-2">
+                <div className="global-input-wrapper">
+                  <Input
+                    type="text"
+                    placeholder="Zip Code"
+                    onChange={changeHandler}
+                    name="zipCode"
+                    label="Zip Code"
+                    externalClassName="internal-input-zip-code"
+                    helperText={error["zipCode"] || ""}
+                    required={true}
+                    variant="outlined"
+                    error={error.zipCode === "" ? false : !!error.zipCode}
+                    value={formData["zipCode"] || ""}
+                  />
+                </div>
+              </div>
+
+              <div className="internal-register-form-row-2">
+                <div className="global-input-wrapper">
+                  <Select
+                    label={"Gender"}
+                    value={formData["gender"] || ""}
+                    options={Gender_Data}
+                    onChange={changeHandler}
+                    name={"gender"}
+                    helperText={error.gender || ""}
+                    error={error.gender === "" ? false : !!error.gender}
+                  />
+                </div>
+              </div>
+
+              <div className="internal-register-form-row-3">
+                <div className="global-input-wrapper">
+                  <DynamicDateField
+                    type="date"
+                    onChange={changeHandler}
+                    name="dob"
+                    label="Date of Birth"
+                    externalClassName="internal-input-dob"
+                    required={true}
+                    variant="outlined"
+                    error={error.dob === "" ? false : !!error.dob}
+                    value={formData["dob"]}
+                    isShrunk={true}
+                    helperText={error["dob"] || ""}
+                  />
+                </div>
+                <div className="global-input-wrapper">
+                  <DynamicPhoneNumber
+                    value={formData["phoneNumber"] || ""}
+                    required={true}
+                    disabled={false}
+                    error={
+                      error.phoneNumber === "" ? false : !!error.phoneNumber
+                    }
+                    helperText={error["phoneNumber"] || ""}
+                    onChange={changeHandler}
+                    externalClassName="custom-phone-input"
+                    variant="outlined"
+                    label="Phone Number"
+                    name="phoneNumber"
+                    validatePhone={handlePhoneValidation} // Pass the validation handler
+                  />
+                </div>
+              </div>
+
+              <div className="internal-register-form-row-4 mb-[40px]">
+                <div className="global-input-wrapper">
+                  <Input
+                    type="password"
+                    placeholder="Password"
+                    onChange={changeHandler}
+                    name="password"
+                    label="Password"
+                    externalClassName="internal-input-password"
+                    helperText={getPasswordValidationTexts()}
+                    required={true}
+                    error={Object.values(error["password"]).some(Boolean)}
+                    value={formData["password"] || ""}
+                  />
+                </div>
+
+                <div className="global-input-wrapper">
+                  <Input
+                    type="password"
+                    placeholder="Re-enter Password"
+                    onChange={changeHandler}
+                    name="confirmPassword"
+                    label="Re-enter Password"
+                    externalClassName="internal-input-confirmpassword"
+                    helperText={error["confirmPassword"] || ""}
+                    required={true}
+                    error={
+                      error.confirmPassword === ""
+                        ? false
+                        : !!error.confirmPassword
+                    }
+                    value={formData["confirmPassword"] || ""}
+                  />
+                </div>
+              </div>
+
+              <div className="global-input-wrapper">
+                <div className="checkbox-wrapper flex top-0">
+                  <div className="check-box ">
+                    <CheckBox
+                      error={error.tandc === "" ? false : !!error.tandc}
+                      helperText="You must agree to the Terms and Conditions and Privacy Policy."
+                      checked={formData.tandc}
+                      name="tandc"
+                      onChange={changeHandler}
+                      label={""}
+                    />
+                    <div className="tandc-label">
+                      <Link to="/terms-and-conditions">
+                        Terms and Conditions
+                      </Link>{" "}
+                      and <Link to="/privacy-policy">Privacy Policy</Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* <div className="global-input-wrapper">
               <div className="checkbox-wrapper flex top-0">
                 <div className="check-box ">
                   <CheckBox
@@ -697,34 +706,31 @@ export const Signup = () => {
                   />
                 </div>
               </div>
-            </div>
+            </div> */}
 
-            <div className="global-button-wrapper">
-              <Button
-                buttonText="Sign Up"
-                externalClassName="custom-button"
-                onClick={handleClick}
-                type="button"
-              />
-            </div>
-          </form>
-        </div>
-        <div className="form-footer-wrapper">
-          <p className="text-center footer-content">
-            Already have an account?
-            <span className="form-footer-span">
-              <Link to={"/login"} className="link">
-                {" "}
-                Login
-              </Link>
-            </span>
-          </p>
+              <div className="global-button-wrapper">
+                <Button
+                  buttonText="Sign Up"
+                  externalClassName="signup-custom-button"
+                  onClick={handleClick}
+                  type="button"
+                />
+              </div>
+            </form>
+          </div>
+          <div className="form-footer-wrapper">
+            <p className="text-center footer-content">
+              Already have an account?
+              <span className="form-footer-span">
+                <Link to={"/login"} className="link">
+                  {" "}
+                  Login
+                </Link>
+              </span>
+            </p>
+          </div>
         </div>
       </div>
-    </div>
-      </>
-   
+    </Spin>
   );
 };
-
-

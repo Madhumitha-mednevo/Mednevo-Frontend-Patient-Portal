@@ -1,12 +1,11 @@
 .appointment-list-container {
-//   border: 1px solid #ddd;
+  //   border: 1px solid #ddd;
   border-radius: 25px;
   margin: 20px;
   padding: 20px;
   display: flex;
   flex-wrap: wrap;
-  background: #FFF;
-
+  background: #fff;
 
   .apointment-warpper {
     display: flex;
@@ -38,7 +37,7 @@
       p {
         margin-top: 10px;
       }
-      .col-1-icon-wrapper{
+      .col-1-icon-wrapper {
         display: flex;
         justify-content: center;
       }
@@ -57,7 +56,6 @@
           height: 80px;
           margin-right: 20px;
         }
-
 
         .cp-1 {
           color: rgba(35, 44, 43, 0.5);
@@ -91,15 +89,15 @@
     }
 
     .list-col-3 {
-        p{
-            color: #0FC0ED;
-font-family: Manrope;
-font-size: 16px;
-font-style: normal;
-font-weight: 600;
-line-height: normal;
-margin-left: 8px;
-        }
+      p {
+        color: #0fc0ed;
+        font-family: Manrope;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: normal;
+        margin-left: 8px;
+      }
     }
 
     .list-col-4 {
@@ -114,7 +112,7 @@ margin-left: 8px;
         line-height: normal;
       }
       .ap-2 {
-        color: rgba(35, 44, 43, 0.50);
+        color: rgba(35, 44, 43, 0.5);
         font-family: Manrope;
         font-size: 12px;
         font-style: normal;
@@ -142,17 +140,110 @@ margin-left: 8px;
     }
 
     .list-col-6 {
-        
       .appointmen-view {
-        background-color: #0FC0ED;
+        background-color: #0fc0ed;
         padding: 15px;
-        color: #F5F8F8;
+        color: #f5f8f8;
         font-family: Manrope;
         font-size: 14px;
         font-style: normal;
         font-weight: 600;
         line-height: normal;
         border-radius: 25px;
+      }
+    }
+  }
+}
+
+.mbkview-appointment-list {
+  padding:0 20px;
+  .mbkview-appointment-list-card {
+    padding: 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(35, 44, 43, 0.08);
+  background: #fdfefe;
+    .card-row-1 {
+      display: flex;
+      justify-content: space-between;
+      .list-col-1 {
+        .col-2-wrapper {
+          display: flex;
+          align-items: center;
+
+          img {
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            margin-right: 10px;
+          }
+
+          .cp-1 {
+            color: rgba(35, 44, 43, 0.5);
+            font-family: Manrope;
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: normal;
+            margin: 8px 0;
+          }
+
+          .cp-2 {
+            display: flex;
+            color: rgba(35, 44, 43, 0.5);
+            font-family: Manrope;
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: normal;
+           span{
+            margin-left: 0;
+
+            svg {
+              margin-right: 5px;
+            }
+           }
+          }
+
+          h2 {
+            color: #232c2b;
+            font-family: Manrope;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: normal;
+          }
+        }
+      }
+
+      .list-col-2 {
+        .icon-wrapper {
+          padding: 12px;
+          border: 1px solid rgb(165, 165, 165);
+          border-radius: 50%;
+          margin: 0 5px;
+          cursor: pointer;
+        }
+      }
+    }
+
+    .card-row-2 {
+   
+      .timing-wrapper {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+        .timing-btn {
+          padding: 12px;
+          background-color: rgba(15, 192, 237, 0.12);
+          border-radius: 25px;
+          color: #017A99BF;
+        }
+        .date-btn {
+          padding: 12px;
+          background-color: rgba(15, 192, 237, 0.12);
+          border-radius: 25px;
+          color: #017A99BF;
+        }
       }
     }
   }

@@ -2,6 +2,9 @@
   width: 100%;
   display: flex;
   justify-content: center;
+  align-items: center;
+  min-height: 85vh;
+  // background-color: #c9eaf2;
   .otp-container-wrapper {
     max-width: 440px;
     .content-wrapper {
@@ -46,6 +49,34 @@ font-size: 20px;
 font-style: normal;
 font-weight: 600;
 line-height: normal;
+      }
+    }
+  }
+}
+
+
+.login-Header-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background-color: #e9eaeb;
+  border-radius: 25px;
+  margin: 10px;
+  .login-header-container-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    width: 100%;
+
+    .brand-logo-img {
+      // margin-bottom: 20px;
+
+      img {
+        width: 150px;
+        height: auto;
+        object-fit: contain;
       }
     }
   }

@@ -95,7 +95,7 @@ export const DynamicPhoneNumber: React.FC<InputProps> = ({
                 label={label}
                 error={!isValidPhone || error}
             />
-            {helperText && <span className={`mt-1 pl-2 helper-text`}>{helperText}</span>}
+            {/* {helperText && <span className={`mt-1 pl-2 helper-text`}>{helperText}</span>} */}
             {errorText && !isValidPhone && <FormHelperText error>{errorText}</FormHelperText>}
         </FormControl>
     );

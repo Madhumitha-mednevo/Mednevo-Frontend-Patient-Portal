@@ -1,66 +1,95 @@
+@import "../../Style/mixins";
+
 .about-doctor-container {
   display: flex;
   justify-content: center;
   // padding: 20px;
+
+  @include respond-to("mobile"){
+    margin-top: 100px;
+  }
 }
 
 .about-doctor-wrapper {
   display: flex;
-  // background-color: #fff;
+  gap: 24px;
   border-radius: 25px;
   padding: 0 20px;
-  // box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  height: 75vh;
-  overflow-y: auto;
+
+  @include respond-to("mobile") {
+    display: block;
+  }
 }
 
 .about-col-1 {
   // display: flex;
   // flex-direction: row;
-   background-color: #fff;
-   border-radius: 25px;
+  background-color: #fff;
+  border-radius: 25px;
   gap: 15px;
-  flex: 1;
-  padding: 20px;
-  height: 75vh;
+  flex: 0.5;
+  padding: 40px 10px;
+  height: auto;
 
-  .doctor-image-wrapper{
+  @include respond-to("mobile") {
+    display: flex;
+    padding: 20px 10px;
+  }
+
+  .doctor-image-wrapper {
     margin: 0 auto;
-    width: 345px;
+    // width: 345px;
+
+    @include respond-to("mobile") {
+      flex: 1;
+    }
   }
 }
-.about-title-section{
-  color: #232C2B;
-font-family: Manrope;
-font-size: 20px;
-font-style: normal;
-font-weight: 600;
-line-height: normal;
+.about-title-section {
+  color: #232c2b;
+  font-family: Manrope;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
 }
 .about-col-2 {
   flex: 2;
-  padding: 0 20px;
   overflow-y: auto;
   height: 75vh;
   scrollbar-width: none;
+  background: white;
+  padding: 40px;
+  border-radius: 26px;
+  @include respond-to("mobile") {
+    padding: 15px;
+    margin-top: 20px;
+  }
 }
 
 img {
   width: 100%;
   border-radius: 26px;
-  // height: 100%;
 }
 
 .doctor-fees-section {
-  padding: 10px;
-  // background-color: #ffffff;
+  padding-top: 20px;
   border-radius: 480px;
   text-align: center;
+
+  @include respond-to("mobile") {
+    padding-top: 0;
+  }
 }
 
 .doctor-detail-wrapper p {
   font-size: 20px;
   font-weight: bold;
+  // text-align: start;
+
+  @include respond-to("mobile"){
+    text-align: start;
+  }
 }
 
 .doctor-detail-wrapper span {
@@ -69,16 +98,62 @@ img {
   margin-left: 5px;
 }
 
-.doctor-fees-wrapper{
-  padding: 16px;
+.doctor-fees-wrapper {
+  padding: 12px;
   border-radius: 200px;
-border: 1px solid rgba(35, 44, 43, 0.15);
-background: rgba(35, 44, 43, 0.04);
-margin-top: 20px;
+  border: 1px solid rgba(35, 44, 43, 0.15);
+  background: rgba(35, 44, 43, 0.04);
+  margin-top: 20px;
+
+  @include respond-to("mobile") {
+    text-align: start;
+    margin-top: 8px;
+    padding: 0;
+    background: none;
+    border: none;
+  }
+
+
+  :nth-child(1) {
+    color: #232c2b;
+    font-family: Manrope;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+   
+  }
+  :nth-child(2) {
+    color: rgba(35, 44, 43, 0.5);
+    font-family: Manrope;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    span {
+      color: #0fc0ed;
+      font-family: Manrope;
+      font-size: 20px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: normal;
+
+      @include respond-to("mobile") {
+        color: #0fc0ed;
+        font-family: Manrope;
+        font-size: 22px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: normal;
+        margin-top: 10px;
+        margin-left: 0;
+      }
+    }
+  }
 }
 
 .rating-content {
-  display: flex;
+  // display: flex;
   justify-content: center;
   align-items: center;
   gap: 10px;
@@ -98,6 +173,23 @@ margin-top: 20px;
     font-style: normal;
     font-weight: 400;
     line-height: normal;
+
+    @include respond-to("mobile"){
+      margin: 0;
+    }
+  }
+  .service-type {
+    color: #0fc0ed;
+    font-family: Manrope;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    margin-top: 10px;
+
+    @include respond-to("mobile"){
+      margin: 10px 0 0 0;
+    }
   }
 }
 
@@ -148,40 +240,96 @@ p span {
   background-color: #0fc0ed;
   padding: 10px;
   border-radius: 26px;
-  margin: 12px;
+  margin: 12px 0;
+  color: white;
 }
 
 .slot-selection-wrapper {
   display: flex;
   justify-content: space-between;
+  gap: 40px;
+
+  @include respond-to("mobile") {
+    display: block;
+  }
 
   .date-picker-wrapper {
-    flex: 2;
+    flex: 1;
     .MuiDateCalendar-root {
-      width: 100%;
+      width: auto;
       max-height: 100%;
       height: 100%;
     }
-    .Mui-disabled {
-      background-color: rgb(229, 228, 228);
-    }
-    .Mui-selected {
-      background-color: #0fc0ed !important;
-    
-      &:hover {
-        background-color: #0fc0ed !important;
+
+    .MuiPickersArrowSwitcher-root {
+      position: absolute;
+      .MuiButtonBase-root {
+      }
+      .MuiPickersArrowSwitcher-previousIconButton {
+        position: absolute;
+        left: -170px;
+        top: -22px;
+        background-color: #0fc0ed33;
+        padding: 10px;
+        svg {
+          width: 24px;
+          height: 24px;
+        }
+      }
+      .MuiPickersArrowSwitcher-nextIconButton {
+        position: absolute;
+        right: -170px;
+        top: -22px;
+        background-color: #0fc0ed33;
+        padding: 10px;
+        svg {
+          width: 24px;
+          height: 24px;
+        }
       }
     }
-    
-.MuiPickersCalendarHeader-root{
-  // margin-right: 20px;
-  margin: 0 auto;
-  .MuiPickersCalendarHeader-labelContainer{
-    margin-right: 40px;
-  }
-}
+    .MuiDayCalendar-weekContainer {
+      -webkit-justify-content: none;
+      justify-content: flex-start;
 
-    
+      .MuiButtonBase-root {
+        background-color: rgba(12, 180, 222, 0.507);
+        color: white;
+      }
+
+      .Mui-disabled {
+        background-color: transparent;
+        border: none;
+        color: rgb(197, 196, 196);
+      }
+      .Mui-selected {
+        background-color: rgb(11, 147, 181) !important;
+
+        &:hover {
+          background-color: #017a99 !important;
+        }
+      }
+    }
+
+    .MuiPickersCalendarHeader-root {
+      position: relative;
+      right: -7px;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding-left: 0;
+      padding-right: 0;
+      border-radius: 24px;
+      border: 1px solid rgba(35, 44, 43, 0.12);
+      background: #fff;
+      width: 95%;
+      min-height: 50px;
+      .MuiPickersCalendarHeader-labelContainer {
+        margin-right: 0;
+      }
+    }
+
     .MuiPickersDay-dayWithMargin {
       border: 1px solid rgba(35, 44, 43, 0.12);
       margin: 10px;
@@ -208,41 +356,96 @@ p span {
       font-weight: 600;
       line-height: normal;
     }
-    .MuiPickersLayout-root{
-      background-color:transparent;
+    .MuiPickersLayout-root {
+      background-color: transparent;
     }
-    .MuiDayCalendar-weekDayLabel {
-      overflow: visible;
-      color: rgba(35, 44, 43, 0.5);
+    .MuiPickersLayout-contentWrapper {
+      grid-column: 1;
+    }
+    .MuiDayCalendar-header {
+      -webkit-justify-content: none;
+      justify-content: flex-start;
+      .MuiDayCalendar-weekDayLabel {
+        overflow: visible;
+        color: rgba(35, 44, 43, 0.5);
 
-      text-align: center;
-      font-family: Manrope;
-      font-size: 14px;
-      font-style: normal;
-      font-weight: 400;
-      line-height: normal;
-      margin: 10px;
+        text-align: center;
+        font-family: Manrope;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        margin: 10px;
+      }
     }
   }
 }
 
 .time-slots-wrapper {
-  flex: 0.9;
-  padding: 20px;
+  flex: 1.5;
+  padding: 20px 40px;
   border: 3px solid rgb(214, 213, 213);
   border-radius: 26px;
-  margin-top: 10px;
+
+
+  @include respond-to("mobile"){
+      margin-top: 20px;
+  }
   .time-slot-sanity-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    max-width: 600px;
+    min-height: 450px;
+    height: 450px;
+    overflow-y: auto;
+    scrollbar-width: none;
+
+    .slot-row-1 {
+      .appointment-date-area {
+        border-radius: 12px;
+        background: rgba(15, 192, 237, 0.16);
+        padding: 12px;
+        margin-bottom: 20px;
+        text-align: center;
+        color: #017a99;
+        font-family: Manrope;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: normal;
+      }
+
+      .slot-list-wrapper {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 13px;
+
+        @include respond-to("mobile"){
+          grid-template-columns: repeat(1, 1fr);
+        }
+      }
+    }
   }
   .time-slot {
-    width: 100%;
-    background-color: rgb(234, 237, 244);
+    // width: 100%;
+    // background-color: rgb(234, 237, 244);
     border-radius: 26px;
     padding: 12px;
     margin-bottom: 12px;
+
+    color: #0fc0ed;
+    font-family: Manrope;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    background-color: white;
+    border: 1px solid #0fc0ed;
   }
   .active-slot {
     background-color: #66d4f0;
+    color: white;
   }
 }
 
@@ -252,7 +455,7 @@ p span {
     border-radius: 26px;
     padding: 12px;
     color: white;
-    margin: 20px 0;
+    // margin: 20px 0;
   }
 }
 
@@ -264,5 +467,122 @@ p span {
     border-radius: 26px;
     padding: 10px;
     margin-top: 15px;
+  }
+}
+
+.about-title-section {
+  font-family: "Manrope", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #232c2b;
+  margin-bottom: 16px;
+}
+
+.about-doc-content {
+  p {
+    font-family: "Manrope", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #232c2b;
+    line-height: 1.5;
+  }
+}
+
+.doctor-impor-info {
+  ul {
+    list-style: none;
+    padding: 0;
+    // width: 80%;
+    display: flex;
+    justify-content: space-between;
+
+    @include respond-to("mobile"){
+      flex-wrap: wrap;
+    }
+
+    li {
+      margin-bottom: 16px;
+
+      h4 {
+        font-family: "Manrope", sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        color: #232c2b;
+        margin-bottom: 4px;
+      }
+
+      p {
+        font-family: "Manrope", sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        color: #555;
+      }
+    }
+  }
+}
+
+.ratiing-section {
+  color: #017a99;
+  font-family: Manrope;
+  font-size: 48px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  margin-bottom: 16px;
+}
+
+.rating-list {
+  .rating-list-card-wrapper {
+    background: #f9f9f97a;
+    border: 1px solid #e0e0e0;
+    border-radius: 26px;
+    padding: 16px;
+    margin-bottom: 16px;
+
+    .rating-info-row-1 {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+
+      .rating-info-wrapper {
+        display: flex;
+        align-items: center;
+      }
+
+      img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        margin-right: 12px;
+      }
+
+      .reviwer-name {
+        font-family: "Manrope", sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        color: #232c2b;
+      }
+
+      .review-intervel {
+        p {
+          color: rgba(35, 44, 43, 0.5);
+          text-align: right;
+          font-family: Manrope;
+          font-size: 14px;
+          font-style: normal;
+          font-weight: 500;
+          line-height: normal;
+        }
+      }
+    }
+
+    .rating-info-row-2 {
+      font-family: "Manrope", sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      color: #555;
+      line-height: 1.4;
+    }
   }
 }

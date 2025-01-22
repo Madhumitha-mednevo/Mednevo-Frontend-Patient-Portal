@@ -1,37 +1,120 @@
+@import '../../Style/mixins';
+
 .login-Header-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background-color: #e9eaeb;
+  border-radius: 25px;
+  margin: 10px;
+  .login-header-container-wrapper {
     display: flex;
-    justify-content: center;
     align-items: center;
-    padding: 20px;
-    background-color: #e9eaeb;
-    border-radius: 25px;
-    margin: 10px;
-    .login-header-container-wrapper {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      text-align: center;
-      width: 100%;
-  
-      .brand-logo-img {
-        // margin-bottom: 20px;
-  
-        img {
-          width: 150px;
-          height: auto;
-          object-fit: contain;
-        }
+    justify-content: space-between;
+    text-align: center;
+    width: 100%;
+
+   
+
+    .brand-logo-img {
+      // margin-bottom: 20px;
+
+      img {
+        width: 150px;
+        height: auto;
+        object-fit: contain;
       }
     }
   }
+}
+.login-left-section-wrapper {
+  .login-image-area {
+    display: flex;
+    gap: 20px;
+    max-width: 550px;
+  }
+}
 
+.login-conatiner-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 85vh;
+  // background-color: #00a8cc;
 
-.conatiner-wrappe{
-    margin: 0 auto;
+  @include respond-to("mobile"){
+    display: block;
+    padding: 20px;
+  }
 
-    .forgot-password-wrapper{
-        margin-left: 20px;
-        color: #00a8cc;
-        text-align:center;
+  .left-section{
+  
+  }
+  .right-section{
+    max-width: 450px;
+
+    @include respond-to("mobile"){
+      max-width: 100%;
     }
+  }
+
+  .chief-title {
+    color: #232c2b;
+    font-family: Manrope;
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    text-align: center;
+  }
+  .sub-chief-title {
+    color: rgba(35, 44, 43, 0.75);
+    font-family: Manrope;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    text-align: center;
+  }
+
+  .no-acc-section {
+    color: #232c2b;
+    font-family: Manrope;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+
+    a {
+      color: #0fc0ed;
+      font-family: Manrope;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: normal;
+    }
+  }
+
+  .forgot-password-wrapper {
+    margin-left: 10px;
+    color: #0FC0ED;
+    font-family: Manrope;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    text-align: start;
+  }
+
+  .internal-register-form-row-1 {
+    .login-custom-button {
+      margin-top: 24px;
+      padding: 15px;
+      border-radius: 48px;
+      background: #0fc0ed;
+    }
+  }
 }

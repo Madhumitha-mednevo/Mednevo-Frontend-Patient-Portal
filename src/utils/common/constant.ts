@@ -111,14 +111,14 @@ const AllSideNavBars = [
       inactive: ChatIconInactive 
     },
   },
-  {
-    label: "Schedule",
-    route: '/schedule',
-    icon: {
-      active: ScheduleIconActive ,
-      inactive: ScheduleIconInactive 
-    },
-  },
+  // {
+  //   label: "Schedule",
+  //   route: '/schedule',
+  //   icon: {
+  //     active: ScheduleIconActive ,
+  //     inactive: ScheduleIconInactive 
+  //   },
+  // },
   {
     label: "Prescriptions",
     route: '/prescription',
@@ -127,14 +127,14 @@ const AllSideNavBars = [
       inactive: PrescriptionInactive 
     },
   },
-  {
-    label: "Analytics",
-    route: '/analytics',
-    icon: {
-      active: AnalyticsActive ,
-      inactive: AnalyticsInActive 
-    },
-  },
+  // {
+  //   label: "Analytics",
+  //   route: '/analytics',
+  //   icon: {
+  //     active: AnalyticsActive ,
+  //     inactive: AnalyticsInActive 
+  //   },
+  // },
   {
     label: "Settings",
     route: '/settings',

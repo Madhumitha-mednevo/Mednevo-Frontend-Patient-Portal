@@ -1,0 +1,51 @@
+// settingRouters.scss
+
+.setting-router-container {
+  padding: 90px 20px;
+  background: rgba(249, 255, 255, 0.97);
+
+  .setting-router-wrapper {
+    margin: 0 auto;
+    border-radius: 8px;
+    padding: 16px;
+
+    h2 {
+        color: #232C2B;
+        font-family: Manrope;
+        font-size: 20px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: normal;
+        margin-bottom: 20px;
+    }
+
+    .router-list-wrapper {
+      list-style: none;
+      padding: 0;
+
+      .router-list {
+        margin-bottom: 15px;
+
+        padding: 12px;
+        border-radius: 16px;
+        border: 1px solid rgba(15, 192, 237, 0.2);
+        background: rgba(15, 192, 237, 0.06);
+
+        a {
+          text-decoration: none;
+          color: rgba(1, 122, 153, 0.75);
+          font-family: Manrope;
+          font-size: 16px;
+          font-style: normal;
+          font-weight: 500;
+          line-height: normal;
+          transition: color 0.3s;
+
+          &:hover {
+            color: #0056b3;
+          }
+        }
+      }
+    }
+  }
+}

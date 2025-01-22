@@ -1,3 +1,5 @@
+@import "../../Style/mixins";
+
 .bookig-verview-conatiner {
   display: flex;
   justify-content: center;
@@ -14,6 +16,10 @@
     border-radius: 26px;
     //   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     padding: 0 20px;
+
+    @include respond-to("mobile") {
+      flex-direction: column;
+    }
 
     .bv-col-1 {
       display: flex;
@@ -258,6 +264,16 @@
           width: 100%;
           border-radius: 96px;
           background: #0fc0ed;
+
+          @include respond-to("mobile") {
+            position: fixed;
+            bottom: 20px; // Distance from the bottom of the viewport
+            left: 50%;
+            transform: translateX(-50%); // Center the button horizontally
+            z-index: 9999;
+            // margin: 0 20px;
+            width: 80%;
+          }
         }
       }
     }

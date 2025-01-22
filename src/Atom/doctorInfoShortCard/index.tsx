@@ -3,6 +3,8 @@ import { LocationPin, Star } from "../../utils/common/svgIcons";
 import "./doctorInfoShortCard.scss";
 import { Link } from "react-router-dom";
 import { AppRoutes } from "../../routes";
+import { RootState } from "../../redux";
+import { useSelector } from "react-redux";
 
 interface TimeSlot {
   start_time: string;
@@ -62,48 +64,97 @@ export const DoctorInfoShortCard: React.FC<DoctorInfoShortCardProps> = ({
     setViewAll(!viewAll);
   };
 
+  const isMobileView = useSelector(
+    (state: RootState) => state.view.isMobileView
+  );
+
   return (
     <Link to={`${AppRoutes.doctorsDetails.replace(":doctorId", doctorId)}`}>
-      <div className="short-card-container">
-        <div className="short-card-wrapper">
-          <div className="card-col-1">
-            <img
-              src={`https://truvitacare.com${imageUrl}`}
-              alt={`${doctorsName} profile`}
-            />
+      {isMobileView ? (
+        <div className="short-card-container">
+          <div className="short-card-wrapper">
+            <div className="card-col-1">
+              <img
+                src={`https://api.truvitacare.com${imageUrl}`}
+                alt={`${doctorsName} profile`}
+              />
+            </div>
+            <div className="card-col-2">
+              <div className="doctors-content">
+                <h2>{doctorsName}</h2>
+                <p>
+                  {medicalSpecialization} <span>|</span>{" "}
+                  {`${experience} yrs experience`}
+                </p>
+
+                <div className="doctors-time-slot">
+                  {displayedSlots.length > 0 ? (
+                    displayedSlots.map((slot, index) => (
+                      <div key={index} className="slots-list">
+                        {convertTo12HourFormat(slot.start_time)} -{" "}
+                        {convertTo12HourFormat(slot.end_time)}
+                      </div>
+                    ))
+                  ) : (
+                    <p>No future slots available</p>
+                  )}
+                  {futureSlots.length > 3 && (
+                    <button
+                      className="view-more-btn"
+                      onClick={handleViewMoreClick}
+                    >
+                      {viewAll ? "View Less" : "View More"}
+                    </button>
+                  )}
+                </div>
+              </div>
+              <div className="doctor-costing">
+                <p> ${doctorCosting}</p>
+              </div>
+            </div>
           </div>
-          <div className="card-col-2">
-            <div className="doctors-content">
+        </div>
+      ) : (
+        <div className="mbk-doctor-card-container">
+          <div className="mbk-doctor-card-wrapper">
+            <div className="card-col-1">
+              <img
+                src={`https://api.truvitacare.com${imageUrl}`}
+                alt={`${doctorsName} profile`}
+              />
+            </div>
+            <div className="card-col-2">
+              <div className="chief-content">
+
               <h2>{doctorsName}</h2>
+
+              <div className="rating-section">
+                <Star/>
+                4.1
+              </div>
+              </div>
+          
               <p>
                 {medicalSpecialization} <span>|</span>{" "}
                 {`${experience} yrs experience`}
               </p>
+              <div className="doctor-costing">
+                <p> ${doctorCosting}</p>
 
-              <div className="doctors-time-slot">
-                {displayedSlots.length > 0 ? (
-                  displayedSlots.map((slot, index) => (
-                    <div key={index} className="slots-list">
-                      {convertTo12HourFormat(slot.start_time)} -{" "}
-                      {convertTo12HourFormat(slot.end_time)}
-                    </div>
-                  ))
-                ) : (
-                  <p>No future slots available</p>
-                )}
-                {futureSlots.length > 3 && (
-                  <button className="view-more-btn" onClick={handleViewMoreClick}>
-                    {viewAll ? "View Less" : "View More"}
-                  </button>
-                )}
+                <Link
+                  to={`${AppRoutes.doctorsDetails.replace(
+                    ":doctorId",
+                    doctorId
+                  )}`}
+                  className="booking-btn"
+                >
+                  Book Now
+                </Link>
               </div>
-            </div>
-            <div className="doctor-costing">
-              <p> ${doctorCosting}</p>
             </div>
           </div>
         </div>
-      </div>
+      )}
     </Link>
   );
 };

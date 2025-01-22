@@ -1,7 +1,10 @@
 import React, { useState } from "react";
 import { Button } from "../../Atom";
 import "./ticketChat.scss";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { RootState } from "../../redux";
+import { AppRoutes } from "../../routes";
 
 interface Ticket {
   id: number;
@@ -16,7 +19,11 @@ interface Ticket {
 
 export const TicketChat: React.FC = () => {
   const [selectedTicket, setSelectedTicket] = useState<Ticket | null>(null);
-
+  const isMobileView = useSelector(
+    (state: RootState) => state.view.isMobileView
+  );
+console.log("kkkkkkkkkkkkk",isMobileView)
+const redirect = useNavigate()
   const ticketList: Ticket[] = [
     {
       id: 1,
@@ -70,13 +77,40 @@ export const TicketChat: React.FC = () => {
       },
   ];
 
-  const getRenderData = (ticketId: number) => {
-    const ticket = ticketList.find((t) => t.id === ticketId) || null;
-    setSelectedTicket(ticket);
-  };
+  // const getRenderData = (ticketId: number) => {
+  //   if(isMobileView){
+  //     const ticket = ticketList.find((t) => t.id === ticketId) || null;
+  //     setSelectedTicket(ticket);
+  //   }
 
+  //   else{
+  //     // redirect()
+  //   }
+    
+  // };
+
+  const getRenderData = (ticketId: number) => {
+    if (isMobileView) {
+      // <Link to={`${AppRoutes.doctorsDetails.replace(":doctorId", doctorId)}`}>
+      redirect(
+        AppRoutes.ticketOverView.replace(
+          ":ticketId",
+          ticketList.find((t) => t.id === ticketId)?.ticketId || ""
+        )
+      );
+      
+    } else {
+      const ticket = ticketList.find((t) => t.id === ticketId) || null;
+      setSelectedTicket(ticket);
+    }
+  };
+  
   return (
-    <div className="ticket-chat-container">
+    <>
+     {
+      !isMobileView ? 
+
+      <div className="ticket-chat-container">
       <div className="ticket-chat-wrapper">
         {/* Ticket List Section */}
         <div className="ticket-list-section">
@@ -145,5 +179,57 @@ export const TicketChat: React.FC = () => {
         </div>
       </div>
     </div>
+
+    :
+
+    <div className="mbk-ticket-chat-container">
+      <div className="ticket-chat-wrapper">
+        {/* Ticket List Section */}
+        <div className="ticket-list-section">
+          <div className="title-bar">
+            <div>
+            <h2>Recent Tickets</h2>
+            </div>
+            <div>
+            {/* <Button buttonText="Create Ticket" externalClassName="crete-ticket-btn" /> */}
+            <Link to="/createTicket" className="crete-ticket-btn"> Create Ticket</Link>
+            </div>
+          </div>
+          <div className="ticket-list">
+            {ticketList.map((ticket) => (
+              <div
+                key={ticket.id}
+                className={`ticket-card ${
+                  selectedTicket?.id === ticket.id ? "active" : ""
+                }`}
+                onClick={() => getRenderData(ticket.id)}
+              >
+                <div className="ticket-card-wrapper">
+                  <div className="card-row-1">
+                    <p>{ticket.ticketId}</p>
+                    <p>{ticket.issueType}</p>
+                  </div>
+                  <div className="card-row-2">
+                    <p>{ticket.ticketAssignedFrom}</p>
+                    <p className="ticket-status">{ticket.ticketState}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    }
+
+  
+    
+    </>
+   
+   
+
+
   );
 };

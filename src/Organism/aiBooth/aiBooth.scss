@@ -1,91 +1,115 @@
-/* aiBooth.scss */
+@import "../../Style/mixins";
 
 .ai-booth-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+
+  @include respond-to("mobile") {
+    padding: 80px 0;
+  }
+}
+
+.ai-booth-wrapper {
+  width: 100%;
+  border-radius: 24px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background: radial-gradient(
+    circle,
+    rgba(13, 177, 219, 1) -10%,
+    rgba(7, 7, 7, 1) 43%
+  );
+  padding: 40px;
+  text-align: center;
+
+  @include respond-to("mobile") {
     padding: 20px;
-    
   }
-  
-  .ai-booth-wrapper {
-    width: 100%;
-    border-radius: 24px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    background: radial-gradient(circle, rgba(13,177,219,1) -10%, rgba(7,7,7,1) 43%);
-    padding: 40px;
-    text-align: center;
+}
+
+.title-bar {
+  margin-bottom: 20px;
+
+  .ai-title {
+    color: rgba(255, 255, 255, 0.75);
+    font-family: Manrope;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    margin-bottom: 5px;
   }
-  
-  .title-bar {
-    margin-bottom: 20px;
-  
-    .ai-title {
-        color: rgba(255, 255, 255, 0.75);
-        font-family: Manrope;
-        font-size: 16px;
-        font-style: normal;
-        font-weight: 600;
-        line-height: normal;
-      margin-bottom: 5px;
+
+  h2 {
+    font-family: Manrope;
+    font-size: 48px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    background: linear-gradient(0deg, #0fc0ed 16.67%, #096d87 91.67%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    @include respond-to("mobile") {
+      color: #0fc0ed;
+      text-shadow: 0px 0px 12px rgba(15, 192, 237, 0.75);
+      font-family: Manrope;
+      font-size: 32px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: normal;
     }
-  
-    h2 {
-        font-family: Manrope;
-        font-size: 48px;
-        font-style: normal;
-        font-weight: 600;
-        line-height: normal;
-      background: linear-gradient(0deg, #0FC0ED 16.67%, #096D87 91.67%);
-background-clip: text;
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-    }
   }
-  
-  .specification-channels {
-    margin-top: 20px;
-  
-    .specification-channel-wrapper {
+}
+
+.specification-channels {
+  margin-top: 20px;
+
+  .specification-channel-wrapper {
+    display: flex;
+    align-items: center;
+
+    @include respond-to("mobile") {
+      display: block;
+    }
+
+    .spec-list-left,
+    .spec-list-right {
       display: flex;
-      align-items: center;
-  
-      .spec-list-left,
-      .spec-list-right {
-        display: flex;
-        flex-direction: column;
-        gap: 40px;
-  
-        .list {
-            border-radius: 48px;
-            border: 1px solid rgba(15, 192, 237, 0.25);
-            background: rgba(15, 192, 237, 0.12);
-            box-shadow: 0px 1px 12px 0px rgba(15, 192, 237, 0.40) inset;
-            
-        }
+      flex-direction: column;
+      gap: 40px;
 
+      .list {
+        border-radius: 48px;
+        border: 1px solid rgba(15, 192, 237, 0.25);
+        background: rgba(15, 192, 237, 0.12);
+        box-shadow: 0px 1px 12px 0px rgba(15, 192, 237, 0.4) inset;
       }
-  
-      .ai-center-img {
-  
-        img {
-          margin: 0 auto;
-        }
-  
-        .waitlist-btn {
-          margin-top: 40px;
-  
-          .join-btn {
-            background-color: #fff;
-            color:black;
-            font-size: 16px;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 24px;
-            cursor: pointer;
+    }
 
-          }
+    .ai-center-img {
+      @include respond-to("mobile") {
+        margin: 40px 0;
+      }
+      img {
+        margin: 0 auto;
+      }
+
+      .waitlist-btn {
+        margin-top: 40px;
+
+        .join-btn {
+          background-color: #fff;
+          color: black;
+          font-size: 16px;
+          padding: 10px 20px;
+          border: none;
+          border-radius: 24px;
+          cursor: pointer;
         }
       }
     }
   }
+}

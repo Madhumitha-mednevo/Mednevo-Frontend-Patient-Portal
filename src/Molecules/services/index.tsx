@@ -10,37 +10,37 @@ export const Services = () => {
             serviceIcon: <Doctor />,
             rightArrowIcon: <RightArrow />,
             serviceName: "Doctor Consultation",
-            to: AppRoutes.doctorConsultation // Define the path for the service
+            to: AppRoutes.doctorConsultation
         },
         {
             serviceIcon: <AiBooth />,
             rightArrowIcon: <RightArrow />,
             serviceName: "AI Booth Consultation",
-            to: AppRoutes.aiBoothConsultation // Define the path for the service
+            to: AppRoutes.aiBooth 
         },
         {
             serviceIcon: <AiDoctor />,
             rightArrowIcon: <RightArrow />,
             serviceName: "AI Doctor Consultation",
-            to: AppRoutes.aiDocotor // Define the path for the service
+            to: AppRoutes.aiDocotor
         },
         {
             serviceIcon: <WellnessProgram />,
             rightArrowIcon: <RightArrow />,
             serviceName: "Wellness Program",
-            to: AppRoutes.wellNesProgram // Define the path for the service
+            to: AppRoutes.wellnessPrograme
         }
     ];
 
     return (
-        <div className="services-container">
+        <div className="dash-services-container">
             {cardData.map((card, index) => (
                 <ServiceCard 
                     key={index}
                     serviceIcon={card.serviceIcon} 
                     rightArrowIcon={card.rightArrowIcon} 
                     serviceName={card.serviceName} 
-                    to={card.to} // Pass the link destination
+                    to={card.to} 
                 />
             ))}
         </div>

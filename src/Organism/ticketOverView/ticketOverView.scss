@@ -1,0 +1,107 @@
+.ticket-overview {
+    width: 100%;
+    padding: 16px;
+    box-sizing: border-box;
+
+  
+    .overview-wrapper {
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+  
+      .overview-title {
+        font-size: 18px;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 12px;
+      }
+  
+      .ticket-details {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+  
+        .ticket-initial-container {
+          display: flex;
+          align-items: center;
+  
+          .initial-wrapper {
+            width: 50px;
+            height: 50px;
+            background-color: #f5f5f5;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+          }
+        }
+  
+        .ticket-creator {
+          margin-top: 8px;
+  
+          p {
+            margin: 0;
+            font-size: 14px;
+            color: #555;
+          }
+        }
+  
+        .ticket-content {
+          margin-top: 16px;
+  
+          p {
+            font-size: 14px;
+            color: #666;
+          }
+        }
+      }
+    }
+  
+    .no-ticket-message {
+      font-size: 16px;
+      color: #888;
+      text-align: center;
+      margin-top: 20px;
+    }
+  }
+  
+  /* Responsive Design */
+  @media screen and (max-width: 768px) {
+    .ticket-overview {
+      padding: 12px;
+      margin-top: 100px;
+  
+      .overview-wrapper {
+        padding: 16px;
+  
+        .overview-title {
+          font-size: 16px;
+        }
+  
+        .ticket-details {
+          .ticket-initial-container .initial-wrapper {
+            width: 40px;
+            height: 40px;
+            font-size: 16px;
+          }
+  
+          .ticket-creator p {
+            font-size: 12px;
+          }
+  
+          .ticket-content p {
+            font-size: 13px;
+          }
+        }
+      }
+  
+      .no-ticket-message {
+        font-size: 14px;
+      }
+    }
+  }
+  

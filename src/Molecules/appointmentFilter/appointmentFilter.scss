@@ -1,3 +1,6 @@
+@import '../../Style/mixins';
+
+
 .app-filter-container {
   .app-filter-wrapper {
     .app-filter-row-1 {
@@ -7,28 +10,41 @@
     .app-filter-row-2 {
       display: flex;
       justify-content: space-between;
+      padding-top: 10px;
 
-      .app-filter-col-1{
-        padding-right:20px ;
+      @include respond-to("mobile"){
+        flex-direction: column;
+      }
+      .app-filter-col-1 {
+        padding-right: 20px;
+        flex: 1;
+
+        @include respond-to("mobile"){
+          padding-right: 0;
+        }
       }
       .app-filter-col-2 {
-padding-left:20px ;
+        padding-left: 20px;
+        flex: 2;
+
+        @include respond-to("mobile"){
+          padding-left: 0;
+        }
       }
 
       .app-filter-col-1,
       .app-filter-col-2 {
-        flex: 1;
+        // flex: 1;
         // padding-right:20px;
         // margin: 0 10px;
         .section-title {
           color: #232c2b;
-
           font-family: Manrope;
           font-size: 15px;
           font-style: normal;
           font-weight: 600;
           line-height: normal;
-          margin: 12px 0;
+          margin: 12px 0 18px 0;
         }
 
         .pill-sho-wrapper,
@@ -59,6 +75,8 @@ padding-left:20px ;
 
           .pill-sho-row-1,
           .app-sho-row-1 {
+            // flex: 1;
+
             display: flex;
             align-items: center;
 
@@ -93,6 +111,21 @@ padding-left:20px ;
                 }
               }
             }
+
+            .icons-list-wrapper {
+              display: flex;
+              flex: 1;
+              justify-content: flex-end;
+              .icon-wrapper {
+                padding: 8px;
+                background: transparent;
+                border: 1px solid rgb(193, 193, 193);
+                svg {
+                  width: 12px;
+                  height: 12px;
+                }
+              }
+            }
           }
 
           .pill-sho-row-2,
@@ -106,16 +139,17 @@ padding-left:20px ;
             .app-shobtn-wrapper {
               width: 100%;
               display: flex;
-              // justify-content: space-between;
+              justify-content: space-between;
               gap: 20px;
               align-items: center;
 
               .app-approve-status {
-                background-color: #4bcced;
+                background-color: #93eed7;
                 padding: 8px 25px;
                 border-radius: 26px;
                 color: white;
                 font-size: 14px;
+                font-weight: 600;
               }
 
               .status-wrapper {
@@ -129,8 +163,12 @@ padding-left:20px ;
 
               .view-details-btn {
                 a {
-                  font-size: 16px;
-                  color: #55a4f9;
+                  color: #0fc0ed;
+                  font-family: Manrope;
+                  font-size: 14px;
+                  font-style: normal;
+                  font-weight: 500;
+                  line-height: normal;
                   text-decoration: none;
 
                   &:hover {
@@ -169,6 +207,24 @@ padding-left:20px ;
 
       .app-filter-col-1 {
         .pill-sho-wrapper {
+          position: relative;
+          .slot-date-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            display: flex;
+            position: absolute;
+            border-radius: 24px;
+            background: rgba(15, 192, 237, 0.12);
+            color: #0fc0ed;
+            font-family: Manrope;
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: normal;
+            padding: 2px 8px;
+            top: -10px;
+          }
           .pill-sho-row-1 {
             .details-wrapper {
               p {
@@ -195,6 +251,9 @@ padding-left:20px ;
         .app-sho-wrapper {
           position: relative;
           .slot-date-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 5px;
             position: absolute;
             border-radius: 24px;
             background: rgba(15, 192, 237, 0.12);
@@ -205,7 +264,7 @@ padding-left:20px ;
             font-weight: 500;
             line-height: normal;
             padding: 2px 8px;
-            top: -10px
+            top: -10px;
           }
           .app-sho-row-1 {
             img {

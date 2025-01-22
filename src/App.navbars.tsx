@@ -16,7 +16,7 @@ export const AppNavBars: React.FC<AppNavBarsProps> = ({ children }) => {
                 <div className="pr-col-2 flex-1">
                     <Header />
                     {children}
-                    <p>&#169; All Rights Reserved</p>
+                    <p className="text-center">&#169; All Rights Reserved</p>
                 </div>
             </div>
         </div>

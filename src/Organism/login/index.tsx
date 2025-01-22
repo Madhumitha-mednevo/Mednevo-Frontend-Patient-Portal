@@ -3,8 +3,8 @@ import { Input } from "../../Atom";
 import './login.scss';
 import { Button } from "../../Atom";
 import { Spin, notification } from "antd";
-import loginImageone from '../.../../../Assets/images/login/docotr-login-img-1.png';
-import loginImagetwo from '../.../../../Assets/images/login/login-image-1.png';
+import loginImageone from '../.../../../Assets/images/login/login-doctor-img-1.png';
+import loginImagetwo from '../.../../../Assets/images/login/login-doctor-img-2.png';
 // import { REGEX_CONSTANT } from "../../utils/common/constant";
 import { useLoginMutation } from "../../redux/services";
 import { Link, useNavigate } from "react-router-dom";
@@ -79,15 +79,15 @@ export const Login: React.FC = () => {
           </div>
         </div>
       </div>
-            <div className="container">
-                <div className="conatiner-wrappe max-w-[1000px] flex gap-20 ">
+            {/* <div className="login-container"> */}
+                <div className="login-conatiner-wrapper">
                     <div className="left-section">
-                        <div className="left-section-wrapper">
-                            <div className="image-area flex max-w-[500px] gap-2">
-                                <div className="img-1">
+                        <div className="login-left-section-wrapper">
+                            <div className="login-image-area">
+                                <div className="img-1 mb-20">
                                     <img src={loginImageone} alt="" className="w-[100%]" />
                                 </div>
-                                <div className="img-2">
+                                <div className="img-2 mt-20">
                                     <img src={loginImagetwo} alt="" className="w-[100%]" />
                                 </div>
                             </div>
@@ -95,8 +95,9 @@ export const Login: React.FC = () => {
                     </div>
                     <div className="right-section w-[450px]">
                         <div className="right-section-wrapper max-w-[100%]">
-                            <div className="title-area mb-[15px]">
-                                <h1 className="text-center">Enter your credentials to Sign in. </h1>
+                            <div className="title-area mb-[35px]">
+                                <h1 className="chief-title">Welcome</h1>
+                                <p className="sub-chief-title">Sign into your account</p>
                             </div>
                             <div className="login-form-container ">
                                 <div className="login-form-container-wrapper ">
@@ -137,7 +138,7 @@ export const Login: React.FC = () => {
                                         <div className="global-button-wrapper">
                                             <Button
                                                 buttonText="Login"
-                                                externalClassName="custom-button"
+                                                externalClassName="login-custom-button"
                                                 onClick={handleSubmit}
                                                 type="submit"
                                             />
@@ -145,7 +146,7 @@ export const Login: React.FC = () => {
                                     </div>
                                 </div>
                             </div>
-                            <div className="login-btns mt-[40px]">
+                            <div className="login-btns">
                                 <div className="no-acc-section text-center mt-[20px]">
                                     <p>Don't have an account? <a href="/signUp" className="link-text">Register</a></p>
                                 </div>
@@ -163,7 +164,7 @@ export const Login: React.FC = () => {
                         </div>
                     </div>
                 </div>
-            </div>
+          
         </Spin>
     );
 };

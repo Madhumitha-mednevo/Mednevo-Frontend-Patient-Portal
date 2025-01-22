@@ -1,3 +1,5 @@
+@import '../../Style/mixins';
+
 .wellness-card-section-container {
   // padding: 20px 20px 0 0 ;
   display: flex;
@@ -5,17 +7,21 @@
 
   .wellness-card-section-wapper {
     background-color: white;
-    padding: 16px;
+    padding: 18px;
     border-radius: 26px;
     display: grid;
     grid-template-columns: repeat(4, 1fr); /* 2 equal-width columns */
     gap: 20px;
     width: 100%;
 
+    @include respond-to("mobile"){
+      grid-template-columns: repeat(2, 1fr);
+    }
+
     .wcard-container {
       border-radius: 24px;
       background: rgba(15, 192, 237, 0.12);
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      // box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
       overflow: hidden;
       padding: 10px;
 

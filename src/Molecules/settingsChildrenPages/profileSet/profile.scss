@@ -1,3 +1,5 @@
+@import '../../../Style/mixins';
+
 .profile-settings-container {
     padding: 20px;
     border-radius: 10px;
@@ -6,6 +8,11 @@
       display: flex;
       justify-content: space-between;
       gap: 20px;
+
+      @include respond-to("mobile"){
+        flex-direction: column;
+        gap: 20px;
+      }
   
       .colum-one {
         flex: 6; 
@@ -24,6 +31,10 @@
       border-radius: 25px;
       margin-bottom: 20px;
       box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+
+      @include respond-to("mobile"){
+         flex-direction: column;
+      }
   
       .img-section {
         margin-right: 16px;
@@ -48,6 +59,10 @@
   
       .profile-info-content {
         color: #fff;
+
+        @include respond-to("mobile"){
+          text-align: center;
+        }
         h2 {
           margin: 0;
           font-size: 20px;
@@ -125,10 +140,20 @@
           display: flex;
           justify-content: space-between;
           margin-bottom: 12px;
+
+          @include respond-to("mobile"){
+            flex-direction: column;
+            margin-bottom: 0;
+          }
     
           .info-content {
             flex: 1;
             margin-right: 16px;
+
+            @include respond-to("mobile"){
+              margin-top: 10px;
+              margin-bottom: 10px;
+            }
     
             h3 {
               margin: 0;

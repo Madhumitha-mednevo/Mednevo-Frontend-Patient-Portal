@@ -1,56 +1,121 @@
+@import '../../Style/mixins';
+
 .doctor-consulation-container {
-    padding: 20px;
-    background-color: #f9f9f9;
-    border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    margin: 20px;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  margin: 20px;
+
+  @include respond-to("mobile"){
+    margin: 100px 0 20px 0;
+    box-shadow: none;
   }
-  
   .doctor-consultation-wrapper {
     display: flex;
     flex-direction: column;
     gap: 20px;
-  }
-  
-  .filter-section {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 20px;
-  }
-  
-  .global-input-wrapper {
-    flex: 1;
-    min-width: 250px;
-  
-    .internal-input-firstname,
-    .internal-input-dob {
-      width: 100%;
-      label {
-        font-weight: 600;
-        margin-bottom: 5px;
+
+    .doctor-consultation-wrapper > div:last-child {
+      margin-top: 20px;
+    }
+    .filter-section {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+
+      .global-input-wrapper:nth-child(1){
+        flex: 1;
+      }
+      .global-input-wrapper:nth-child(2){
+        flex: 2;
+      }
+      .global-input-wrapper:nth-child(3){
+        flex: 2;
+      }
+    }
+
+    .filter-btn {
+      align-self: flex-start;
+      padding: 12px 20px;
+      color: #fff;
+      border: none;
+      border-radius: 48px;
+      background: #0fc0ed;
+      cursor: pointer;
+      transition: background-color 0.3s;
+
+      &:hover {
+        background-color: #0056b3;
+      }
+    }
+
+    .combined-row-1 {
+      display: flex;
+      gap: 20px;
+
+      @include respond-to("mobile"){
         display: block;
+      }
+
+      .doc-cons-col-1 {
+        flex: 0.5;
+        padding: 30px 40px;
+        border-radius: 24px;
+        background: rgba(15, 192, 237, 0.06);
+
+        @include respond-to("mobile"){
+          display: none;
+         }
+
+        .quick-filter-parent-list {
+          .filter-list:nth-of-type(1) {
+            margin-top: 0;
+          }
+
+          .filter-list {
+            margin-top: 24px;
+
+            .common-list-wap {
+              label {
+                color: #232c2b;
+                font-family: Manrope;
+                font-size: 16px;
+                font-weight: 400;
+                line-height: normal;
+                margin: 12px;
+              }
+
+             
+            }
+            .more-btn {
+              color: #0fc0ed;
+
+              font-family: Manrope;
+              font-size: 14px;
+              font-style: normal;
+              font-weight: 500;
+              line-height: normal;
+              text-decoration-line: underline;
+            }
+
+            h3 {
+              color: #0db1db;
+              font-family: Manrope;
+              font-size: 20px;
+              font-weight: 600;
+              line-height: normal;
+              margin-bottom: 20px;
+            }
+          }
+        }
+      }
+
+      .doc-cons-col-2 {
+        flex: 2;
       }
     }
   }
-  
-  .filter-btn {
-    align-self: flex-start;
-    padding: 12px 20px;
-    color: #fff;
-    border: none;
-    border-radius: 48px;
-background: #0FC0ED;
-    cursor: pointer;
-    transition: background-color 0.3s;
-  
-    &:hover {
-      background-color: #0056b3;
-    }
-  }
-  
-  .doctor-consultation-wrapper > div:last-child {
-    margin-top: 20px;
-  }
-  
+}

@@ -293,7 +293,7 @@ export const EditPersonalData = () => {
       setFormData({
         ...formData,
         profilePictureUrl: file
-          ? `https://truvitacare.com${response?.data?.file_url || ""}`
+          ? `https://api.truvitacare.com${response?.data?.file_url || ""}`
           : "",
       });
   

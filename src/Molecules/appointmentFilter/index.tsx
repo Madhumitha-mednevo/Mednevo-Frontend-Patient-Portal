@@ -3,12 +3,21 @@ import { Link } from "react-router-dom";
 import { AppRoutes } from "../../routes";
 import { Button, CalendarComponent } from "../../Atom";
 import "./appointmentFilter.scss";
-import { CancelButton, Pill, Tick } from "../../utils/common/svgIcons";
+import {
+  CancelButton,
+  Dot,
+  Message,
+  OnlyPhone,
+  Pill,
+  Tick,
+  Video,
+} from "../../utils/common/svgIcons";
 import dayjs, { Dayjs } from "dayjs";
 import { useGetUpcomingAppointmentsListQuery } from "../../redux/services";
 
 type Appointment = {
   appointment_id: string;
+  meeting_link: string;
   status: string;
   time_slot_details: {
     start_time: string;
@@ -19,7 +28,7 @@ type Appointment = {
     last_name: string;
     profile_picture_url?: string;
     specialty: string;
-    doctor_experience: number;
+    experience: number;
   };
 };
 
@@ -36,13 +45,15 @@ export const AppointmentShortCardFilter: React.FC = () => {
   const [selectedDate, setSelectedDate] = useState<Dayjs | null>(dayjs());
   const formattedDate = selectedDate ? selectedDate.format("YYYY-MM-DD") : "";
 
-  const { data: upComingAppointmentList } = useGetUpcomingAppointmentsListQuery({
-    userId,
-    date: formattedDate,
-  });
+  const { data: upComingAppointmentList } = useGetUpcomingAppointmentsListQuery(
+    {
+      userId,
+      date: formattedDate,
+    }
+  );
 
   const [appointmentData, setAppointmentData] = useState<Appointment[]>([]);
-  console.log("appointmwen data",appointmentData)
+  console.log("appointmwen data", appointmentData);
   const [pillData, setPillData] = useState<PillData[]>([
     {
       pillName: "Vitamin C",
@@ -107,18 +118,19 @@ export const AppointmentShortCardFilter: React.FC = () => {
         </div>
         <div className="app-filter-row-2">
           <div className="app-filter-col-1">
-            <p className="section-title">Pill Remainder</p>
+            <p className="section-title">Medication Remainder</p>
             <div className="pill-sho-wrapper">
+              <div className="slot-date-wrapper">
+                <Dot/>
+                {pillData[currentPillIndex]?.pillTakenTime},{" "}
+              </div>
               <div className="pill-sho-row-1">
                 <div className="icon-wrapper">
                   <Pill />
                 </div>
                 <div className="details-wrapper">
                   <p>{pillData[currentPillIndex]?.pillName}</p>
-                  <p>
-                    {pillData[currentPillIndex]?.pillTakenTime}, {" "}
-                    {pillData[currentPillIndex]?.mealDecision}
-                  </p>
+                  <p>{pillData[currentPillIndex]?.mealDecision}</p>
                 </div>
               </div>
               <div className="pill-sho-row-2">
@@ -145,30 +157,60 @@ export const AppointmentShortCardFilter: React.FC = () => {
             <p className="section-title">Appointments</p>
             {appointmentData?.length > 0 ? (
               <div className="app-sho-wrapper">
-                  <div className="slot-date-wrapper">
-                      {appointmentData[currentAppointmentIndex]?.time_slot_details.start_time} - {" "}
-                      {appointmentData[currentAppointmentIndex]?.time_slot_details.end_time}
-                    </div>
+                <div className="slot-date-wrapper">
+                <Dot/>
+                  {
+                    appointmentData[currentAppointmentIndex]?.time_slot_details
+                      .start_time
+                  }{" "}
+                  -{" "}
+                  {
+                    appointmentData[currentAppointmentIndex]?.time_slot_details
+                      .end_time
+                  }
+                </div>
                 <div className="app-sho-row-1">
                   <img
                     src={
                       appointmentData[currentAppointmentIndex]?.doctor
                         .profile_picture_url
-                        ? `https://truvitacare.com${appointmentData[currentAppointmentIndex]?.doctor.profile_picture_url}`
+                        ? `https://api.truvitacare.com${appointmentData[currentAppointmentIndex]?.doctor.profile_picture_url}`
                         : "/default-profile.png"
                     }
                     alt="Doctor"
                   />
                   <div className="details-wrapper">
-                    <p>{
-                      `${appointmentData[currentAppointmentIndex]?.doctor.first_name} ${appointmentData[currentAppointmentIndex]?.doctor.last_name}`
-                    }</p>
+                    <p>{`${appointmentData[currentAppointmentIndex]?.doctor.first_name} ${appointmentData[currentAppointmentIndex]?.doctor.last_name}`}</p>
                     <p>
-                      {appointmentData[currentAppointmentIndex]?.doctor.specialty}, {" "}
-                      {appointmentData[currentAppointmentIndex]?.doctor.doctor_experience} yrs
-                      Experience
+                      {
+                        appointmentData[currentAppointmentIndex]?.doctor
+                          .specialty
+                      }
+                      ,{" "}
+                      {
+                        appointmentData[currentAppointmentIndex]?.doctor
+                          .experience
+                      }{" "}
+                      yrs Experience
                     </p>
-                  
+                  </div>
+
+                  <div className="icons-list-wrapper">
+                    <div className="icon-wrapper">
+                      <OnlyPhone />
+                    </div>
+                    <div className="icon-wrapper">
+                      <Message />
+                    </div>
+                    <div className="icon-wrapper">
+                      <Link
+                       to={appointmentData[currentAppointmentIndex].meeting_link}
+                       target="_blank"
+                       rel="noopener noreferrer"
+                      >
+                        <Video />
+                      </Link>
+                    </div>
                   </div>
                 </div>
                 <div className="app-sho-row-2">
@@ -180,7 +222,8 @@ export const AppointmentShortCardFilter: React.FC = () => {
                       <Link
                         to={AppRoutes.appointmentOverView.replace(
                           ":appointment_id",
-                          appointmentData[currentAppointmentIndex]?.appointment_id
+                          appointmentData[currentAppointmentIndex]
+                            ?.appointment_id
                         )}
                       >
                         {"View Details >"}

@@ -1,12 +1,31 @@
 
-    import React, { useState } from "react";
+    import React, { useEffect, useState } from "react";
     import { Button } from "../../Atom";
     import { BillingPayments, ProfileSetting } from "../../Molecules/settingsChildrenPages";
     import './settings.scss';
 import { HelpSupport } from "../../Molecules/settingsChildrenPages/helpSupport/HelpSupport";
+import { useLocation } from "react-router-dom";
     
-    export const Settings = () => {
-        const [isActive, setIsActive] = useState(0);
+interface InputProps {
+    isSupport?: boolean;
+}
+
+    export const Settings: React.FC<InputProps> = ({isSupport= false}) => {
+        const location = useLocation();
+        const [isActive, setIsActive] = useState(isSupport ? 4 : 0);
+
+          // Update `isActive` based on the current route
+  useEffect(() => {
+    const path = location.pathname;
+    if (path.includes("support")) {
+      setIsActive(4);
+    } else if (path.includes("billing")) {
+      setIsActive(3);
+    } else if (path.includes("profile")) {
+      setIsActive(0);
+    } 
+    // Add other cases for your routes as needed
+  }, [location.pathname]);
     
         const handleActiveState = (id: number) => {
             setIsActive(id);
@@ -27,12 +46,12 @@ import { HelpSupport } from "../../Molecules/settingsChildrenPages/helpSupport/H
     
         // Define the button data in an array
         const buttons = [
-            { id: 0, text: "Profile" },
-            { id: 1, text: "General" },
-            { id: 2, text: "Notification" },
-            { id: 3, text: "Billing & Payments" },
-            { id: 4, text: "Help & Support" },
-        ];
+            { id: 0, text: "Profile", route: "/settings/profile" },
+            { id: 1, text: "General", route: "/settings/general" },
+            { id: 2, text: "Notification", route: "/settings/notification" },
+            { id: 3, text: "Billing & Payments", route: "/settings/billing" },
+            { id: 4, text: "Help & Support", route: "/settings/support" },
+          ];
     
         return (
             <div className="settings-page-container">

@@ -2,8 +2,7 @@ import { configureStore } from "@reduxjs/toolkit";
 import { Provider } from "react-redux";
 import { AppointmentBookingApi, AuthAPI,DoctorListApi,OtpVerify, Profile } from "./services";
 import React from "react";
-import {authReducer,otpSlice,bookingSlice} from './slices';
-import { Doctor } from "../utils/common/svgIcons";
+import {authReducer,otpSlice,bookingSlice, viewSlice} from './slices';
 
 
 const ReduxStore = configureStore({
@@ -15,7 +14,8 @@ const ReduxStore = configureStore({
         [AppointmentBookingApi.reducerPath]:AppointmentBookingApi.reducer,
         auth: authReducer,
         otp: otpSlice,
-        booking: bookingSlice 
+        booking: bookingSlice,
+        view: viewSlice,
     },
     middleware:(getDefaultMiddleware) => 
         getDefaultMiddleware().concat(

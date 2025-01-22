@@ -1,10 +1,10 @@
-// PageRender styles
+@import "../../Style/mixins";
+
 .page-render-container {
   .container-wrapper {
     display: flex;
 
     .pr-col-1 {
-   
     }
 
     .pr-col-2 {
@@ -15,13 +15,17 @@
   }
 }
 
-
 .home-page-render-container {
   overflow: auto; /* Enables scrolling */
-height :80vh;
+  height: 80vh;
   scrollbar-width: none;
   display: flex;
   flex-direction: column;
+
+  @include respond-to("mobile") {
+    height: 100%;
+    overflow: visible;
+  }
 
   .home-container-wrapper {
     display: flex;
@@ -30,25 +34,31 @@ height :80vh;
     gap: 20px;
     width: 100%;
 
-    .bg-dropper{
-// padding: 0 20px 0 20px; 
+    @include respond-to("mobile") {
+      flex-direction: column;
+    }
+
+    .bg-dropper {
+      // padding: 0 20px 0 20px;
     }
 
     .home-pr-col-1,
     .home-pr-col-2 {
       border-radius: 8px;
-    
 
       & > *:not(:last-child) {
         margin-bottom: 20px;
       }
     }
-    .home-pr-col-1{
-      padding: 0 0 0 20px; 
-    }
-    .home-pr-col-2{
-      padding: 0 20px 0 0; 
+    .home-pr-col-1 {
+      padding: 0 0 0 20px;
 
+      @include respond-to("mobile") {
+        padding: 100px 10px 0 10px;
+      }
+    }
+    .home-pr-col-2 {
+      padding: 10px;
     }
 
     .home-pr-col-1 {

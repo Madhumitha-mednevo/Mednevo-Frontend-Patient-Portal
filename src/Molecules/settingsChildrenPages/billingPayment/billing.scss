@@ -1,7 +1,13 @@
+@import "../../../Style/mixins";
+
 .billing-tab-container {
     display: flex;
     justify-content: center;
     padding: 20px;
+
+    @include respond-to("mobile"){
+        padding: 0;
+    }
 }
 
 .billing-tab-warpper {
@@ -9,6 +15,11 @@
     gap: 40px;
     width: 100%;
     max-width: 1200px;
+@include respond-to("mobile"){
+    flex-direction: column;
+    gap: 20px;
+}
+
 
     .billing-col-1 {
         flex: 1;

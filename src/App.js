@@ -8,8 +8,11 @@ import { PrivatePages } from "./routes/privatePage";
 import { AppRedux } from "./redux";
 import { RequireAuth } from "./auth";
 import { AppAuth } from "./App.auth";
+import useDetectMobileView from "./utils/common/detectMobileView";
 
-function App() {
+function AppContent() {
+
+  useDetectMobileView();
   return (
   
     < AppRedux>
@@ -34,6 +37,14 @@ function App() {
 </AppAuth>
     </AppRedux>
    
+  );
+}
+
+function App() {
+  return (
+    <AppRedux>
+      <AppContent />
+    </AppRedux>
   );
 }
 

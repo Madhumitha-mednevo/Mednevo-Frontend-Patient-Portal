@@ -11,4 +11,5 @@ export * from './aboutDoctor';
 export * from './editPersonalData';
 export * from './healthMatrixSection';
 export * from './appointmentFilter';
-export * from './wellnessCardsSection'
+export * from './wellnessCardsSection';
+export * from './hamburgerMenusList';
