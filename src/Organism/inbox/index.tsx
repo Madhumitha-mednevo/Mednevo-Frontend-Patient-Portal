@@ -58,8 +58,6 @@ export const Inbox = () => {
     (state: RootState) => state.view.isMobileView
   );
 
-  console.log("jjjjjjjjjjjjjjjjj",isMobileView)
-
   return (
     <div className="inbox-container">
       <h2>Inbox</h2>

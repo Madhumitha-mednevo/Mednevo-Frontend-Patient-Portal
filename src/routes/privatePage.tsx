@@ -22,8 +22,12 @@ import {
   SettingRouters,
   TicketOverview,
   MessageOverview,
+  PaymentConfirmed,
+  VideoCalling,
+  Subscription,
 } from "../Organism";
 import { Inbox } from "../Organism/inbox";
+import { PaymentFailed } from "../Organism/paymentFail";
 
 export const PrivatePages = [
   {
@@ -118,4 +122,20 @@ export const PrivatePages = [
     path: AppRoutes.messageOverview,
     element: <MessageOverview/>
   },
+  {
+    path: AppRoutes.successfully,
+    element: <PaymentConfirmed/>
+  },
+  {
+    path: AppRoutes.rejected,
+    element: <PaymentFailed/>
+  },
+  {
+    path:AppRoutes.videoCalling,
+    element: <VideoCalling/>
+  },
+  {
+    path:AppRoutes.subscription,
+    element: <Subscription/>
+  }
 ];

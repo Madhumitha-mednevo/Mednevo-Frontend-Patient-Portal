@@ -16,6 +16,7 @@ import { AppRoutes } from "../../routes";
 import dummyPicture from "../../Assets/images/header/profile-image-avatar.png";
 import useDetectMobileView from "../../utils/common/detectMobileView";
 import { RootState } from "../../redux";
+import { notification } from "antd";
 
 interface TimeSlot {
   start_time: string;
@@ -104,7 +105,7 @@ export const AboutDoctor: React.FC<AboutDoctorProps> = ({ doctorId }) => {
   console.log(doctorDetails, selectedDate, slotTiming);
 
   const slotBookingHandler = () => {
-    if (doctorDetails && selectedDate && slotTiming) {
+    if (doctorDetails && selectedDate && slotTiming.slotId) {
       dispatch(
         setAllBookingDetails({
           doctorDetails,
@@ -115,6 +116,12 @@ export const AboutDoctor: React.FC<AboutDoctorProps> = ({ doctorId }) => {
       navigate(AppRoutes.bookingOverview);
     } else {
       console.error("Missing booking details to dispatch.");
+      notification.error({
+        message: "Select Slot to Continue",
+        description:
+          "No slot were selected Please select the slot to continue.",
+        placement: "topRight",
+      });
     }
   };
   // console.log("sddsds")
@@ -206,7 +213,6 @@ export const AboutDoctor: React.FC<AboutDoctorProps> = ({ doctorId }) => {
                   onDateSelect={(date: Dayjs) =>
                     setSelectedDate(date.format("YYYY-MM-DD"))
                   }
-
                   shouldDisableDate={isDateDisabled}
                 />
               )}
@@ -256,16 +262,22 @@ export const AboutDoctor: React.FC<AboutDoctorProps> = ({ doctorId }) => {
                     </button>
                   )} */}
                 </div>
-
-                <div className="slot-row-2">
-                  <div className="booking-section">
+              </div>
+              {slotTiming.slotId ? (
+              <div className="slot-row-2">
+                <div className="booking-section">
+                
                     <Button
                       buttonText="BOOK APPOINTMENT"
                       onClick={slotBookingHandler}
                     />
-                  </div>
+                
+                
+                
                 </div>
               </div>
+                )
+                  : ""}
             </div>
           </div>
           <div className="horizontal-line"></div>

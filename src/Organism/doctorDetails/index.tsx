@@ -11,7 +11,6 @@ export const DoctorDetails: React.FC = () => {
   const { doctorId } = useParams();
 
 
-console.log(typeof(doctorId))
   return (
     <div className="doctor-details-container">
       <div className="doctor-details-wrapper">

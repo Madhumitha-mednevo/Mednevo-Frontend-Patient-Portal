@@ -33,8 +33,6 @@ export const Signup = () => {
   // Destructure signUp mutation and status from RTK query
   const [signUp, { isLoading, isError }] = useSignUpMutation();
 
-  console.log("tptptptptp", isError);
-
   const navigate = useNavigate();
 
   const [isEnteringPassword, setIsEnteringPassword] = useState(false);
@@ -57,8 +55,6 @@ export const Signup = () => {
     gender: "",
     zipCode: "",
   });
-
-  console.log("ssssssssssssssssssssssss", formData);
   // Define error state
   const [error, setError] = useState({
     firstName: "",
@@ -112,17 +108,6 @@ export const Signup = () => {
   });
   // Validation functions
   const validateFirstName = (value: string) => {
-    // const trimmedValue = value.trim();
-    // console.log("puou",trimmedValue)
-    // setError({
-    //   ...error,
-    //   firstName:
-    //     value === ""
-    //       ? "Enter Your Name"
-    //       : !value.match(REGEX_CONSTANT.ONLY_CHARACTERS)
-    //       ? "Enter Valid Name"
-    //       : "",
-    // });
 
     const validation = {
       firstName:
@@ -204,7 +189,6 @@ export const Signup = () => {
   };
 
   const getPasswordValidationTexts = () => {
-    // console.log("isentering password",isEnteringPassword)
     if (!isEnteringPassword) return null;
     // Check for the validation status of the password
     else {
@@ -339,8 +323,6 @@ export const Signup = () => {
     });
   };
 
-  console.log("errrrrrrrrrrror", error);
-
   const isFormValid = () => {
     // Run validations for different fields and gather the errors
     const _error = {
@@ -387,7 +369,6 @@ export const Signup = () => {
     const formattedData = formatDataForAPI();
     try {
       const responseData = await signUp(formattedData).unwrap();
-      console.log("response data", responseData);
 
       // Show success notification
       notification.success({
@@ -414,7 +395,6 @@ export const Signup = () => {
             )) {
               if (Array.isArray(messages)) {
                 messages.forEach((message: string) => {
-                  console.log(`${key}: ${message}`);
                   errorMessage = message;
                 });
               }

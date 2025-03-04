@@ -25,9 +25,13 @@ export const AppRoutes = {
     aiBooth:'/aiBooth',
     prescriptionOverView: '/prescriptionOverView',
     wellnessPrograme: '/wellnessPrograme',
-    appointmentOverView: '/appointmentOverView/:appointment_id',
+    videoCalling: "/video-call/:appointmentId",
+    appointmentOverView: "/appointment-overview/:appointmentId",
     bookingOverview: '/bookingOverview',
     settingRouter: '/settingsRouter',
     ticketOverView: '/ticketOverview/:ticketId',
     messageOverview: '/messageOverview',
+    successfully:'/successfuly',
+    rejected:'/rejected',
+    subscription: '/subscription'
 };

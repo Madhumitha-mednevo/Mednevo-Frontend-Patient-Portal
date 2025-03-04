@@ -14,7 +14,6 @@ import { useSelector } from "react-redux";
 // import { Appointments } from "../../Organism";
 
 export const AppointmentServices = () => {
-
   const cardData = [
     {
       serviceIcon: <Appointment />,

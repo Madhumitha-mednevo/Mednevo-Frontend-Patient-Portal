@@ -70,8 +70,6 @@ export const TicketOverview = () => {
       ];
   const { ticketId } = useParams<{ ticketId: string }>();
 
-  console.log("ticketid",ticketId)
-
   const selectedTicket = tickets.find((ticket) => ticket.ticketId === ticketId);
 
   return (

@@ -101,7 +101,7 @@ export const Appointments: React.FC = () => {
                 toTime={new Date(
                   `${appointment.time_slot_details.from_date}T${appointment.time_slot_details.end_time}`
                 ).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
-                onViewDetails={() => window.open(appointment.meeting_link, "_blank")}
+                onViewDetails={() => window.open(appointment?.meeting_link, "_blank")}
                 patientImageUrl={appointment?.doctor.profile_picture_url}
               />
             ))

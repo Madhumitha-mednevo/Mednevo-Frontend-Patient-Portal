@@ -44,7 +44,7 @@ export const Prescription = () => {
   );
   return (
     <>
-      {isMobileView ? (
+      {!isMobileView ? (
         <div className="prescription-container">
           <p className="prescription-title">Prescription</p>
           {prescriptions.map((prescription) => (

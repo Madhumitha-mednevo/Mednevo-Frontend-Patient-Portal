@@ -11,7 +11,7 @@ import {
 } from "../../utils/common/svgIcons";
 import { Button } from "../button";
 import doctorDummyImage from "../../Assets/images/header/dummy-doctor-profile-2.png";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { AppRoutes } from "../../routes";
 import useDetectMobileView from "../../utils/common/detectMobileView";
 import { useSelector } from "react-redux";
@@ -49,14 +49,33 @@ export const AppointmentListCard: React.FC<InputProps> = ({
     (state: RootState) => state.view.isMobileView
   );
 
+  const navigate = useNavigate();
+
   console.log("uuuuuuuuuuuuuu", useDetectMobileView());
+
+  const getVideoCall = (appId: string) => {
+    const route = AppRoutes.videoCalling.replace(":appointmentId", appId);
+    console.log("Navigating to:", route);
+    navigate(route); // Ensure navigate is called correctly
+  };
+  
+  const getOverview = (appId: string) => {
+    const route = AppRoutes.appointmentOverView.replace(":appointmentId", appId);
+    console.log("Navigating to:", route);
+    navigate(route); // Ensure navigate is called correctly
+  };
+  
+  
+  
+  
+  
+
+  console.log("Navigating to:", `${AppRoutes.videoCalling}/${appointment_id}`);
+console.log("Navigating to:", `${AppRoutes.appointmentOverView}/${appointment_id}`);
+
+  
   return (
-    <Link
-      to={AppRoutes.appointmentOverView.replace(
-        ":appointment_id",
-        appointment_id
-      )}
-    >
+    <>
       {!isMobileView ? (
         <div className="appointment-list-container">
           <div className="apointment-warpper">
@@ -103,17 +122,20 @@ export const AppointmentListCard: React.FC<InputProps> = ({
               <div className="icon-wrapper">
                 <OnlyPhone />
               </div>
-              <div className="icon-wrapper">
+              <div className="icon-wrapper" >
                 <Message />
               </div>
-              <div className="icon-wrapper">
+              <div className="icon-wrapper" >
+                <div onClick={() => getVideoCall(appointment_id)}>
                 <Video />
+                </div>
               </div>
             </div>
             <div className="list-col-6">
               <Button
                 buttonText="View Details"
                 externalClassName="appointmen-view"
+                onClick={() => getOverview(appointment_id)}
               />
             </div>
           </div>
@@ -158,6 +180,6 @@ export const AppointmentListCard: React.FC<InputProps> = ({
           </div>
         </div>
       )}
-    </Link>
+   </>
   );
 };

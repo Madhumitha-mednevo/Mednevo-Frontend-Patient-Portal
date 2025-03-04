@@ -5,6 +5,7 @@ import {
   REGEX_CONSTANT,
   Gender_Data,
   Blood_Group_Data,
+  states,
 } from "../../utils/common/constant";
 import {
   Input,
@@ -67,7 +68,8 @@ export const EditPersonalData = () => {
     gender: userData.gender,
     zipCode: userData.zipcode,
     bloodGroup: userData.blood_group,
-    profilePictureUrl:userData.profile_picture_url
+    profilePictureUrl:userData.profile_picture_url,
+    city:userData.city
   });
 
   console.log("ssssssssssssssssssssssss", formData);
@@ -84,6 +86,7 @@ export const EditPersonalData = () => {
     userName: "",
     gender: "",
     bloodGroup: "",
+    city:""
   });
   // const [isFormValid, setIsFormValid] = useState(false);
 
@@ -112,7 +115,8 @@ export const EditPersonalData = () => {
     zipcode: formData.zipCode,
     gender: formData.gender,
     date_of_birth: formData.dob ? formData.dob : "",
-    blood_group:formData.bloodGroup
+    blood_group:formData.bloodGroup,
+    city:formData.city
   });
   // Validation functions
   const validateFirstName = (value: string) => {
@@ -417,7 +421,7 @@ export const EditPersonalData = () => {
           <Spin size="large" />
         </div>
       )}
-      <div className="container-wrapper max-w-[700px] m-auto">
+      <div className="edit-container-wrapper max-w-[700px] m-auto">
         <div className="title-wrapper text-center">
           <h1 className="mb-[40px] text-xl font-bold">
             Edit your Personal Information
@@ -586,6 +590,20 @@ export const EditPersonalData = () => {
                   name={"bloodGroup"}
                   helperText={error.bloodGroup || ""}
                   error={error.bloodGroup === "" ? false : !!error.bloodGroup}
+                />
+              </div>
+            </div>
+
+            <div className="internal-register-form-row-4">
+              <div className="global-input-wrapper">
+                <Select
+                  label={"State"}
+                  value={formData["city"] || ""}
+                  options={states}
+                  onChange={changeHandler}
+                  name={"city"} helperText={""}                 
+                   // helperText={error.s || ""}
+                  // error={error. === "" ? false : !!error.bloodGroup}
                 />
               </div>
             </div>

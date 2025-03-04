@@ -70,7 +70,7 @@ export const DoctorInfoShortCard: React.FC<DoctorInfoShortCardProps> = ({
 
   return (
     <Link to={`${AppRoutes.doctorsDetails.replace(":doctorId", doctorId)}`}>
-      {isMobileView ? (
+      {!isMobileView ? (
         <div className="short-card-container">
           <div className="short-card-wrapper">
             <div className="card-col-1">

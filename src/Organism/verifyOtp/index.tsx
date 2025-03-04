@@ -102,8 +102,7 @@ export const VerifyOtp: React.FC = () => {
   const handleResendOtp = async (): Promise<void> => {
     try {
       // Pass an empty object or the appropriate payload
-     const response = await resendOtp({});  // Fix by passing an empty object
-  console.log("response",response);
+     const response = await resendOtp({});
   if(response.error){
     notification.info({
       message: "Already OTP was verified",

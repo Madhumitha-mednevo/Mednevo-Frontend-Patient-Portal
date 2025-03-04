@@ -46,7 +46,6 @@ export const Header = () => {
   }, [data]);
 
   const { user, userData } = useSelector((state: RootState) => state.auth);
-  console.log("headr", user);
 
   const handleOpenProfileOverlay = () => {
     setIsProfileOverlayOpen(true);

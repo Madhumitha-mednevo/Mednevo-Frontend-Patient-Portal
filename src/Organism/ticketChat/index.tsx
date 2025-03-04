@@ -22,7 +22,6 @@ export const TicketChat: React.FC = () => {
   const isMobileView = useSelector(
     (state: RootState) => state.view.isMobileView
   );
-console.log("kkkkkkkkkkkkk",isMobileView)
 const redirect = useNavigate()
   const ticketList: Ticket[] = [
     {
@@ -76,18 +75,6 @@ const redirect = useNavigate()
         userInitialATR: "JS",
       },
   ];
-
-  // const getRenderData = (ticketId: number) => {
-  //   if(isMobileView){
-  //     const ticket = ticketList.find((t) => t.id === ticketId) || null;
-  //     setSelectedTicket(ticket);
-  //   }
-
-  //   else{
-  //     // redirect()
-  //   }
-    
-  // };
 
   const getRenderData = (ticketId: number) => {
     if (isMobileView) {

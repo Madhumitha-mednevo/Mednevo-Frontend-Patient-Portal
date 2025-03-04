@@ -109,7 +109,7 @@ export const ProfileSetting = () => {
 
                   <div className="info-content">
                     <h3>City/Sate</h3>
-                    <p>{userData.state || "Upadate State"}</p>
+                    <p>{userData.use_patient_city || "Upadate State"}</p>
                   </div>
                 </div>
                 <div className="info-wrapper">

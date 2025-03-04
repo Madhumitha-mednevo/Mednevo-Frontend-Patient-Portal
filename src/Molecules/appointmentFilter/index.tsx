@@ -204,7 +204,7 @@ export const AppointmentShortCardFilter: React.FC = () => {
                     </div>
                     <div className="icon-wrapper">
                       <Link
-                       to={appointmentData[currentAppointmentIndex].meeting_link}
+                       to={appointmentData[currentAppointmentIndex]?.meeting_link}
                        target="_blank"
                        rel="noopener noreferrer"
                       >

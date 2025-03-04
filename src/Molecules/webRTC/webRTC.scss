@@ -1,0 +1,10 @@
+.btn-wrapper {
+  display: flex;
+  gap: 30px;
+  .act-btn {
+    border-radius: 40px;
+    background: #0fc0ed;
+    color: white;
+    padding: 8px 12px;
+  }
+}

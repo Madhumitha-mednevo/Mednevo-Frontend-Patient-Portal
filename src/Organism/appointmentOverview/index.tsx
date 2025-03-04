@@ -21,6 +21,12 @@ import { useParams } from "react-router-dom";
 export const AppointmentOverview = () => {
   const { appointment_id } = useParams();
   const { data: appointmentDetails } = useGetAppointmentOverViewQuery(appointment_id);
+// const [getCalculatedPayament] = useGetTaxedPaymentMutation(  {
+//   doctor_id: 123,
+//   patient_id: 456,
+//   base_amount: "100.00",    
+//   use_patient_state: true   
+// })
 
   if (!appointmentDetails) {
     return <div>Loading...</div>;
