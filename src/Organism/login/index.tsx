@@ -9,9 +9,11 @@ import loginImagetwo from '../.../../../Assets/images/login/login-doctor-img-2.p
 import { useLoginMutation } from "../../redux/services";
 import { Link, useNavigate } from "react-router-dom";
 import brandLogo from "../../Assets/images/home/truvita-logo.png";
+import { useAuthMeQuery } from "../../redux/services";
 
 export const Login: React.FC = () => {
     const [login, { isLoading, isError }] = useLoginMutation();
+    const { data, refetch } = useAuthMeQuery("");
     const navigate = useNavigate();
     const [formData, setFormData] = useState({
         userName: "",
@@ -69,6 +71,10 @@ export const Login: React.FC = () => {
             notification.error({ message: 'Login failed', description: 'Please check your credentials and try again.' });
         }
     };
+
+    const authMe = (()=>{
+        
+    })
 
     return (
         <Spin spinning={isLoading}>

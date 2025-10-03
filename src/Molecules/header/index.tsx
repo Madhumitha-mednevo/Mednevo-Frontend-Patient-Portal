@@ -33,7 +33,7 @@ export const Header = () => {
   const [burgerMenuOpen, setBurgerMenuOpen] = useState(false);
   const dispatch = useDispatch();
 
-  const userId = localStorage.getItem("userId");
+  const userId = localStorage.getItem("ROLEID");
   //getting the data from, rtk query
   const { data } = useProfileDataQuery({ userId: userId });
   const role = localStorage.getItem("role");
@@ -223,7 +223,7 @@ export const Header = () => {
                 >
                   <img
                     src={
-                      userData?.profile_picture_url ||
+                      userData?.profile_picture ||
                       "https://img.freepik.com/free-vector/businessman-character-avatar-isolated_24877-60111.jpg?semt=ais_hybrid"
                     }
                     alt="profile pic"

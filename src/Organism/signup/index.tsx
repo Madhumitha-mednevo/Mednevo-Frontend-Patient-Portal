@@ -91,16 +91,16 @@ export const Signup = () => {
     user: {
       username: formData.userName,
       password: formData.password,
-      confirm_password: formData.confirmPassword,
+      // confirm_password: formData.confirmPassword,
       email: formData.email,
-      roles: formData.roles,
+      // roles: formData.roles,
     },
     first_name: formData.firstName,
-    middle_name: formData.middleName,
+    // middle_name: formData.middleName,
     last_name: formData.lastName,
     phone_number: `${formData.countryCode}${formData.phoneNumber}`,
-    country: formData.countryCode,
-    zipcode: formData.zipCode,
+    // country: formData.countryCode,
+    // zipcode: formData.zipCode,
     gender: formData.gender,
     date_of_birth: formData.dob ? formData.dob : "",
     accept_terms: formData.tandc,
@@ -369,6 +369,7 @@ export const Signup = () => {
     const formattedData = formatDataForAPI();
     try {
       const responseData = await signUp(formattedData).unwrap();
+      console.log(responseData.signup_token)
 
       // Show success notification
       notification.success({
@@ -377,12 +378,12 @@ export const Signup = () => {
         placement: "topRight",
       });
       navigate("/verify-otp");
-      dispatch(otpSentSuccess());
+      dispatch(otpSentSuccess(responseData.signup_token));
     } catch (error) {
       // Check if the error matches the expected type
       if (isSignUpError(error)) {
         const signUpError: SignUpError = error;
-        console.error("Signup error", signUpError);
+        // console.error("Signup error", signUpError);
 
         // Check if the error contains specific details in the response
         if (signUpError.data) {

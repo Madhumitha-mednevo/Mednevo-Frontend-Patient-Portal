@@ -40,7 +40,7 @@ export const ProfileSetting = () => {
           <div className="colum-one">
             <div className="profile-row">
               <div className="img-section">
-                <img src={userData.profile_picture_url}></img>
+                <img src={userData?.profile_picture}></img>
                 <div className="img-edit">
                   <Editpen />
                 </div>
@@ -48,7 +48,7 @@ export const ProfileSetting = () => {
               <div className="profile-info-content">
                 <h2>{`${userData.first_name} ${userData.last_name}`}</h2>
                 <p>{`${calculateAge(userData.date_of_birth)},${
-                  userData.gender
+                  userData?.gender
                 }`}</p>
                 <p>{userData.username}</p>
               </div>

@@ -29,9 +29,9 @@ export const OtpVerify = createApi({
   endpoints: (builder) => ({
     verifyOTP: builder.mutation({
       query: (payload) => ({
-        url: "/patients/otp/verify/",
+        url: "/api/patients/signup/finalize/",
         method: "POST",
-        body: { otp: payload.otp },
+        body: { otp: payload.otp,signup_token:payload.signup_token },
       }),
       async onQueryStarted(arg, { queryFulfilled }) {
         try {

@@ -22,7 +22,7 @@ export const Profile = createApi({
   endpoints: (builder) => ({
     profileData: builder.query({
       query: (payload) => ({
-        url: `patients/profileview/${payload.userId}/`,
+        url: `api/patients/${payload.userId}/profile_update`,
         method: "GET",
       }),
       providesTags: ["ProfileData"],
@@ -30,8 +30,9 @@ export const Profile = createApi({
 
     editProfile: builder.mutation({
       query: (payload) => ({
-        url: `patients/profileview/${payload.userId}/`,
-        method: "PUT",
+        url: `api/patients/${payload.userId}/profile_update/`,
+        // api/patients/92c89a43-b473-4178-a1b3-029159c8776f/profile_update
+        method: "PATCH",
         providesTags: ["EditProfileData"],
         body: payload.updatedData
       }),

@@ -13,18 +13,20 @@ interface RootState {
   otp: {
     otpSent: boolean;
     timeLeft: number;
+    signup_token:string;
   };
 }
 
 export const VerifyOtp: React.FC = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const { timeLeft, otpSent } = useSelector((state: RootState) => state.otp); // Access Redux state
+  const { timeLeft, otpSent,signup_token } = useSelector((state: RootState) => state.otp); // Access Redux state
   const [verifyOtp, veryOtpData] = useVerifyOTPMutation();
   const [resendOtp, resendOtpData] = useResendOTPMutation();
 
   const [otp, setOtp] = useState<string>("");
   const [error, setError] = useState<string>("");
+  // console.log("hffjsfjshsjjsdsddsdjs",signup_token)
 
   // Validate OTP format
   const validateOtp = (): boolean => {
@@ -55,7 +57,7 @@ export const VerifyOtp: React.FC = () => {
     }
   
     try {
-      const response = await verifyOtp({ otp });
+      const response = await verifyOtp({ otp,signup_token });
   
       if (response.data) {
         // Handle successful OTP verification
@@ -115,7 +117,7 @@ export const VerifyOtp: React.FC = () => {
       description: "A new OTP has been sent to your email.",
     });
     // Once the OTP is successfully resent, dispatch the action to start the timer
-    dispatch(otpSentSuccess());
+    // dispatch(otpSentSuccess());
   }
       
   

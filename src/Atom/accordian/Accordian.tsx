@@ -33,6 +33,7 @@ const Accordion: React.FC<AccordionProps> = ({ items }) => {
           {openIndex === index && (
             <div className="faq-answer">
               {item.answer}
+              
             </div>
           )}
         </li>

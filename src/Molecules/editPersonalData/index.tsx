@@ -49,7 +49,8 @@ export const EditPersonalData = () => {
 
   const navigate = useNavigate();
 
-  const userId = localStorage.getItem("userId");
+  const userId = localStorage.getItem("ROLEID");
+  console.log("tttttttttttttttttttttttttttttttttt",userId)
   //getting the data from, rtk query
   const { data } = useProfileDataQuery({ userId: userId });
 
@@ -66,10 +67,11 @@ export const EditPersonalData = () => {
     userName: userData.username,
     roles: [1],
     gender: userData.gender,
-    zipCode: userData.zipcode,
+    // zipCode: userData.zipcode,
     bloodGroup: userData.blood_group,
     profilePictureUrl:userData.profile_picture_url,
-    city:userData.city
+    city:userData.city,
+    profile_picture:userData.profile_picture
   });
 
   console.log("ssssssssssssssssssssssss", formData);
@@ -81,12 +83,13 @@ export const EditPersonalData = () => {
     email: "",
     dob: "",
     countryCode: "",
-    zipCode: "",
+    // zipCode: "",
     phoneNumber: "",
     userName: "",
     gender: "",
     bloodGroup: "",
-    city:""
+    city:"",
+    profile_picture:""
   });
   // const [isFormValid, setIsFormValid] = useState(false);
 
@@ -98,26 +101,47 @@ export const EditPersonalData = () => {
   };
 
   // Function to format data for API
-  const formatDataForAPI = () => ({
-    // user: {
-    //   username: formData.userName,
-    //   email: formData.email,
-    //   roles: formData.roles,
-    // },
-    username: formData.userName,
-    email: formData.email,
-    roles: formData.roles,
-    first_name: formData.firstName,
-    middle_name: formData.middleName,
-    last_name: formData.lastName,
-    phone_number: `${formData.countryCode}${formData.phoneNumber}`,
-    country: formData.countryCode,
-    zipcode: formData.zipCode,
-    gender: formData.gender,
-    date_of_birth: formData.dob ? formData.dob : "",
-    blood_group:formData.bloodGroup,
-    city:formData.city
-  });
+  // const formatDataForAPI = () => ({
+ 
+  //   username: formData.userName,
+  //   email: formData.email,
+  //   roles: formData.roles,
+  //   first_name: formData.firstName,
+  //   middle_name: formData.middleName,
+  //   last_name: formData.lastName,
+  //   phone_number: `${formData.countryCode}${formData.phoneNumber}`,
+  //   country: formData.countryCode,
+  //   gender: formData.gender,
+  //   date_of_birth: formData.dob ? formData.dob : "",
+  //   blood_group:formData.bloodGroup,
+  //   city:formData.city,
+  //   profile_picture:formData.profile_picture
+  // });
+
+  const formatDataForAPI = () => {
+  const formDataObj = new FormData();
+
+  formDataObj.append("username", formData.userName);
+  formDataObj.append("email", formData.email);
+  formDataObj.append("roles", JSON.stringify(formData.roles)); // array must be stringified
+  formDataObj.append("first_name", formData.firstName);
+  formDataObj.append("middle_name", formData.middleName);
+  formDataObj.append("last_name", formData.lastName);
+  formDataObj.append("phone_number", `${formData.countryCode}${formData.phoneNumber}`);
+  formDataObj.append("country", formData.countryCode);
+  formDataObj.append("gender", formData.gender);
+  formDataObj.append("date_of_birth", formData.dob ? formData.dob : "");
+  formDataObj.append("blood_group", formData.bloodGroup);
+  formDataObj.append("city", formData.city);
+
+  // ✅ append file
+  if (formData.profile_picture) {
+    formDataObj.append("profile_picture", formData.profile_picture);
+  }
+
+  return formDataObj;
+};
+
   // Validation functions
   const validateFirstName = (value: string) => {
     const validation = {
@@ -164,17 +188,17 @@ export const EditPersonalData = () => {
     };
   };
 
-  const validateUserName = (value: string) => {
-    const trimmedVal = value.trim();
-    return {
-      userName:
-        trimmedVal === ""
-          ? "Enter User Name"
-          : !trimmedVal.match(REGEX_CONSTANT.USER_NAME)
-          ? "Enter Valid User Name Only (A-Z or a-z) or combination of characters and numbers"
-          : "",
-    };
-  };
+  // const validateUserName = (value: string) => {
+  //   const trimmedVal = value.trim();
+  //   return {
+  //     userName:
+  //       trimmedVal === ""
+  //         ? "Enter User Name"
+  //         : !trimmedVal.match(REGEX_CONSTANT.USER_NAME)
+  //         ? "Enter Valid User Name Only (A-Z or a-z) or combination of characters and numbers"
+  //         : "",
+  //   };
+  // };
 
   const validateDateOFBirth = (value: string) => {
     return {
@@ -220,7 +244,7 @@ export const EditPersonalData = () => {
     } else if (name === "phoneNumber") {
       _error = validatePhone(value as string);
     } else if (name === "userName") {
-      _error = validateUserName(value as string);
+      // _error = validateUserName(value as string);
     } else if (name === "dob") {
       _error = validateDateOFBirth(value as string);
     } else if (name === "gender") {
@@ -248,10 +272,10 @@ export const EditPersonalData = () => {
       ...validateLastName(formData.lastName),
       ...validateEmail(formData.email),
       ...validatePhone(formData.phoneNumber),
-      ...validateUserName(formData.userName),
+      // ...validateUserName(formData.userName),
       ...validateDateOFBirth(formData.dob || ""),
       ...validateGender(formData.gender),
-      ...validateZipCode(formData.zipCode),
+      // ...validateZipCode(formData.zipCode),
       ...validateBloodGroup(formData.bloodGroup),
     };
 
@@ -271,37 +295,16 @@ export const EditPersonalData = () => {
   };
 
   const uploadImageHandler = async (fileList: any[], name: string) => {
-    console.log("File List:", fileList, "Field Name:", name);
-  
-    // Check if fileList is valid and has at least one file
-    if (!fileList || fileList.length === 0 || !fileList[0]?.originFileObj) {
-      notification.error({
-        message: "Upload Error",
-        description: "No valid file selected. Please try again.",
-        placement: "topRight",
-      });
-      return;
-    }
+    console.log("File List:", fileList[0].originFileObj, "Field Name:", name);
+
   
     try {
       // Access the first file from the fileList
       const file = fileList[0].originFileObj;
-  
-      // Call the uploadFiles mutation
-      const response = await uploadFiles({
-        file: file,
-        role: "patient",
-      }).unwrap();
-  
-      // Update form data if the upload was successful
       setFormData({
         ...formData,
-        profilePictureUrl: file
-          ? `https://api.truvitacare.com${response?.data?.file_url || ""}`
-          : "",
+        profile_picture: file
       });
-  
-      console.log("File Upload Response:", response);
   
       notification.success({
         message: "Image Uploaded Successfully",
@@ -335,7 +338,7 @@ export const EditPersonalData = () => {
     try {
       const responseData = await editProfile({
         updatedData: formattedData,
-        userId: localStorage.getItem("userId"),
+        userId: localStorage.getItem("ROLEID"),
       }).unwrap();
       console.log("response data", responseData);
 
@@ -518,7 +521,7 @@ export const EditPersonalData = () => {
 
             <div className="internal-register-form-row-2">
               <div className="global-input-wrapper">
-                <Input
+                {/* <Input
                   type="text"
                   placeholder="Zip Code"
                   onChange={changeHandler}
@@ -530,7 +533,7 @@ export const EditPersonalData = () => {
                   variant="outlined"
                   error={error.zipCode === "" ? false : !!error.zipCode}
                   value={formData["zipCode"] || ""}
-                />
+                /> */}
               </div>
             </div>
 
