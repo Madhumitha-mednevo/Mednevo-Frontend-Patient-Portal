@@ -25,7 +25,7 @@ export const AppRoutes = {
     aiBooth:'/aiBooth',
     prescriptionOverView: '/prescriptionOverView',
     wellnessPrograme: '/wellnessPrograme',
-    videoCalling: "/video-call/:appointmentId",
+    videoCalling: "/video-call",
     appointmentOverView: "/appointment-overview/:appointmentId",
     bookingOverview: '/bookingOverview',
     settingRouter: '/settingsRouter',
