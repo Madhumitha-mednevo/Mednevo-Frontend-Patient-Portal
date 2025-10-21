@@ -27,6 +27,8 @@ function AppContent() {
     <Route path={AppRoutes.resetPassword} element={<ResetPassword />} />
   </Route>
 
+  {/* test changes */}
+
   {/* Private routes wrapped in AppNavBars */}
   <Route element={<AppNavBars><Outlet /></AppNavBars>}>
     {PrivatePages.map((res) => (
